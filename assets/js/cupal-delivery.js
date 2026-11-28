@@ -110,7 +110,21 @@
     if (p.m3Buy2Get1 && plan.months === 3 && q === plan.pieces) {
       return p.price * 2;
     }
+    /* 2 個月仍按付 2 件 × 9 折計（94×2×0.9＝169.20，合計進位 $170），唔自創新折扣價 */
     return p.price * q * plan.discount;
+  }
+  /* ZA124（正碼 ZA120A）釋痛肌腱噴霧：2 個月價跟 2 件 9 折，但存貨／送貨扣 3 件 */
+  function sprayM2Ship3(p, plan, q) {
+    return !!(p && p.m3Buy2Get1 && plan && plan.months === 2 && q === plan.pieces);
+  }
+  function shipQtyOf(p, q, plan) {
+    if (sprayM2Ship3(p, plan, q)) return 3;
+    return q;
+  }
+  function productById(id) {
+    var found = null;
+    PRODUCTS.forEach(function (p) { if (p.id === id) found = p; });
+    return found;
   }
   function calcTotal() {
     var plan = planOf();
@@ -122,11 +136,13 @@
     return ceilDollar(sum);
   }
   function itemLines() {
+    var plan = planOf();
     return PRODUCTS.filter(function (p) {
       return Math.max(0, Math.floor(Number(state.qty[p.id] || 0))) > 0;
     }).map(function (p) {
       var q = Math.max(0, Math.floor(Number(state.qty[p.id] || 0)));
-      return { id: p.id, name: p.name, code: p.code, price: p.price, qty: q };
+      var ship = shipQtyOf(p, q, plan);
+      return { id: p.id, name: p.name, code: p.code, price: p.price, qty: ship, paidQty: q };
     });
   }
   function splitPieces(ids, pieces) {
@@ -247,9 +263,15 @@
         : ("請揀 1 至 " + maxK + " 款，合共 " + plan.pieces + " 件");
     }
     if (selectionOk()) {
-      return n === 1
-        ? ("已選同款 " + plan.pieces + " 件 · " + plan.tag + extra)
-        : ("已選任選 " + n + " 款共 " + plan.pieces + " 件 · " + plan.tag + extra);
+      if (n === 1) {
+        var only = productById(selectedIds()[0]);
+        var shipN = only ? shipQtyOf(only, plan.pieces, plan) : plan.pieces;
+        var shipNote = "";
+        if (only && sprayM2Ship3(only, plan, plan.pieces)) shipNote = "（付 2 件 9 折，扣／送 3 件）";
+        else if (only && only.m3Buy2Get1 && plan.months === 3) shipNote = "（買二送一，扣／送 3 件）";
+        return "已選同款 " + shipN + " 件" + shipNote + " · " + plan.tag + extra;
+      }
+      return "已選任選 " + n + " 款共 " + plan.pieces + " 件 · " + plan.tag + extra;
     }
     if (!isMixPlan(plan)) return "呢個方案只可揀 1 款，同款 " + plan.pieces + " 件";
     if (n > maxK) return "最多任選 " + maxK + " 款";
@@ -284,7 +306,15 @@
       var on = q > 0;
       var ctrl = "";
       if (plan.mode === "same") {
-        ctrl = '<div class="cupal-pick-flag">' + (on ? ("已選 · 同款 " + plan.pieces + " 件") : "撳呢款（同款）") + "</div>";
+        var flag;
+        if (p.m3Buy2Get1 && plan.months === 2) {
+          flag = on ? "已選 · 扣／送 3 件（付 2 件 9 折）" : "撳呢款（付 2 件 9 折，扣／送 3 件）";
+        } else if (on && p.m3Buy2Get1 && plan.months === 3) {
+          flag = "已選 · 扣／送 3 件（買二送一）";
+        } else {
+          flag = on ? ("已選 · 同款 " + plan.pieces + " 件") : "撳呢款（同款）";
+        }
+        ctrl = '<div class="cupal-pick-flag">' + flag + "</div>";
       } else {
         ctrl =
           '<div class="qty-ctrl" data-cupal="' + esc(p.id) + '">' +
@@ -300,7 +330,8 @@
           '<div class="pc-card-body">' +
             "<strong>" + esc(p.name) + "</strong>" +
             '<div class="pc-meta"><code>' + esc(p.code) + '</code> · 原價 $' + money(p.price) +
-            (p.m3Buy2Get1 ? " · 3個月買二送一" : "") +
+            (p.m3Buy2Get1 && plan.months === 2 ? " · 付2件9折，扣／送3件" : "") +
+            (p.m3Buy2Get1 && plan.months !== 2 ? " · 3個月買二送一" : "") +
             (on ? (" · 小計 $" + money(lineRaw(p, q, plan))) : "") +
             "</div>" +
           "</div>" +
@@ -314,7 +345,7 @@
       '<header class="cupal-hero">' +
         "<p>2026 HKBPE 宅配計劃</p>" +
         "<h2>CUPAL Health 肌肉關節專家 宅配訂購表格</h2>" +
-        '<p class="cupal-lead">跟 2026-11-26 點心紙：2／3 個月為同款；6 個月任選最多 2 款共 6 件全單七折；9 個月任選最多 3 款共 9 件全單六折（要另開單）；12 個月任選最多 3 款共 12 件全單五折（9／12 個月要另開單）。ZA124 噴霧 3 個月為買二送一。資料只存本機，職員可匯出跟進。</p>' +
+        '<p class="cupal-lead">跟 2026-11-26 點心紙：2／3 個月為同款；6 個月任選最多 2 款共 6 件全單七折；9 個月任選最多 3 款共 9 件全單六折（要另開單）；12 個月任選最多 3 款共 12 件全單五折（9／12 個月要另開單）。ZA124 噴霧 2 個月付 2 件 9 折、扣／送 3 件；3 個月為買二送一。資料只存本機，職員可匯出跟進。</p>' +
       "</header>" +
       '<figure class="cupal-flyer">' +
         '<a href="assets/img/cupal/delivery-plans.jpg?v=20261128c" target="_blank" rel="noopener" title="開大圖">' +
@@ -371,7 +402,7 @@
       '<section class="panel cupal-panel">' +
         "<h3>訂購備註及條款</h3>" +
         "<ul class=\"muted\">" +
-          "<li>2／3 個月計劃為同款，件數＝月數。ZA124 釋痛肌腱噴霧嘅 3 個月計劃跟點心紙「買二送一」（付 2 件原價，得 3 件），不以 85 折計。</li>" +
+          "<li>2／3 個月計劃為同款，件數＝月數。ZA124（正碼 ZA120A）釋痛肌腱噴霧嘅 2 個月計劃仍按 2 件 9 折計價（合計進位至整元），但扣／送 3 件；3 個月計劃跟點心紙「買二送一」（付 2 件原價，得 3 件），不以 85 折計。</li>" +
           "<li>6 個月：任選最多 2 款產品，共 6 件，全單七折。</li>" +
           "<li>9 個月：任選最多 3 款產品，共 9 件，全單六折（要另開單）。</li>" +
           "<li>12 個月：任選最多 3 款產品，共 12 件，全單五折（要另開單）。</li>" +
@@ -437,7 +468,11 @@
       localStorage.setItem(LS_ORDERS, JSON.stringify(list.slice(0, 100)));
     } catch (e) {}
     var giftLine = giftText(plan);
+    var itemSummary = items.map(function (it) {
+      return (it.name || "") + " × " + (it.qty || 0) + (it.code ? "（" + it.code + "）" : "");
+    }).join("、");
     alert("已提交（本機保存）\n" + plan.label + " · " + mixKind(plan) + " · " + plan.tag +
+      (itemSummary ? ("\n" + itemSummary) : "") +
       "\n合計 $" + money(total) + (giftLine ? ("\n贈品：" + giftLine) : "") +
       "\n職員可稍後匯出跟進。");
   }
