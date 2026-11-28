@@ -1,6 +1,6 @@
 /* 2026 工展會 總預貨量 — HKBPE seed；散裝 CO98/CO99/ZE01 用獨立大數表 */
 window.BPE_STOCK_SEED = {
-  version: "20261126a",
+  version: "20261128d",
   asOf: "2026-11-26",
   source: "HKBPE 2026 Stock Forecast 最終表（20261210 1st delivery）",
   firstDropDate: "2026-12-10",
@@ -11,7 +11,7 @@ window.BPE_STOCK_SEED = {
     "Pack 套裝列 CO98／CO99／ZE01 分別存為 Z0004／Z0004B／Z0004C（與散裝同 WF 碼但不同 SKU）；Z0004C 總預 1080→900，第一次送貨 900。",
     "CPW021JS1 對應 app 碼 CPW021JS。",
     "X／入機代號：優先 xCode，否則 wfCode，再係 app code（職員庫存／補貨表顯示）。",
-    "禮品已有總預：CUPAL-B088 杯墊 5000（第一次 1000）、CUPAL-B090 磁石貼 1000（500）、CUPAL-G011 雨傘 42+1427＝1469（第一次 42+500＝542）、CUPAL-B089 手提包 500（200）、ZA155S1 NMN 試用裝 200（100）、CUPAL-G024 古寶咖啡杯 76（第一次 24）。年曆卡表上未填總預，只有第一次送貨 500（qtyUnknown，剩餘要職員填）：CUPAL-B083（表列 CUPAL-B083V2）、CUPAL-B087（表列 CUPAL-B087V1），以及新入庫嘅日本叮叮年曆卡 2027（app 碼 CPW021-B027，表列 CPW021-B027/V1）。",
+    "禮品已有總預：CUPAL-B088 杯墊 5000（第一次 1000）、CUPAL-B090 磁石貼 1000（500）、CUPAL-G011 雨傘 42+1427＝1469（第一次 42+500＝542）、CUPAL-B089 手提包 500（200）、ZA155S1 NMN 試用裝 200（100）、CUPAL-G024 古寶咖啡杯 76（第一次 24）。年曆卡已填總預，每款第一次送貨 500：日本叮叮 CPW021-B027（表列 CPW021-B027/V1）1060、古寶肌肉關節 CUPAL-B087（表列 CUPAL-B087V1）1100、紫花油 CUPAL-B083（表列 CUPAL-B083V2）3200。",
     "ZHMA02 WeArmask LV3 成人獨立包裝（白）：總預只計工展會 160 件（第一次送貨 120；生產批次 2025.12 46pcs／2026.10 680pcs 另計）。",
     "2026-11-21 黃格貨號：ZA141→ZA186、ZA124→ZA120A；VTM04／ZA188、CMPL／CMPLA、ZA177／ZA177B、CU51／CU51A 雙碼（入機代號顯示雙碼，舊碼留別名）。",
     "市場遊戲／會員入會／工展會贊助標明「分開PACK」嘅重疊 SKU（ZA169、ZA160、ZA165、CO12、CO10、ZA177、CMPS、CO99、CUPAL-G011、CUPAL-B051、ZE10S1 等）唔加落主貨總預；只將表上獨有貨號寫入庫存。CPW019A 第一次送貨 20 高過總預 12，補貨上限跟總預。",
@@ -77,9 +77,9 @@ window.BPE_STOCK_SEED = {
     { code: "CUPAL-B059", wfCode: "CUPAL-B059", xCode: "CUPAL-B059", name: "紫花油不織布覆膜環保袋 2020年版（表註 TBC）", category: "其他", qty: 2500, firstDrop: 500, unit: "件" },
 
     /* —— 禮品 —— */
-    { code: "CUPAL-B083", wfCode: "CUPAL-B083V2", xCode: "CUPAL-B083V2", name: "紫花油年曆卡 2027", category: "禮品", qtyUnknown: true, firstDrop: 500, unit: "件", note: "表上未填總預，只有第一次送貨 500；表列貨號 CUPAL-B083V2" },
-    { code: "CPW021-B027", wfCode: "CPW021-B027/V1", xCode: "CPW021-B027/V1", name: "日本叮叮年曆卡 2027", category: "禮品", qtyUnknown: true, firstDrop: 500, unit: "件", note: "表上未填總預，只有第一次送貨 500；表列貨號 CPW021-B027/V1" },
-    { code: "CUPAL-B087", wfCode: "CUPAL-B087V1", xCode: "CUPAL-B087V1", name: "古寶肌肉關節年曆卡 2027", category: "禮品", qtyUnknown: true, firstDrop: 500, unit: "件", note: "表上未填總預，只有第一次送貨 500；表列貨號 CUPAL-B087V1" },
+    { code: "CUPAL-B083", wfCode: "CUPAL-B083V2", xCode: "CUPAL-B083V2", name: "紫花油年曆卡 2027", category: "禮品", qty: 3200, firstDrop: 500, unit: "件", note: "總預 3200，第一次送貨 500；表列貨號 CUPAL-B083V2" },
+    { code: "CPW021-B027", wfCode: "CPW021-B027/V1", xCode: "CPW021-B027/V1", name: "日本叮叮年曆卡 2027", category: "禮品", qty: 1060, firstDrop: 500, unit: "件", note: "總預 1060，第一次送貨 500；表列貨號 CPW021-B027/V1" },
+    { code: "CUPAL-B087", wfCode: "CUPAL-B087V1", xCode: "CUPAL-B087V1", name: "古寶肌肉關節年曆卡 2027", category: "禮品", qty: 1100, firstDrop: 500, unit: "件", note: "總預 1100，第一次送貨 500；表列貨號 CUPAL-B087V1" },
 
     /* —— 其他（袋／杯） —— */
     { code: "CUPAL-G024", wfCode: "CUPAL-G024", xCode: "CUPAL-G024", name: "古寶咖啡杯", category: "其他", qty: 76, firstDrop: 24, unit: "件" },
