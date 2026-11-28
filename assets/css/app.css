@@ -448,6 +448,34 @@ body[data-view="order"] .floating-login .login-dropdown {
 .pc-price { color: var(--purple); font-weight: 700; }
 .pc-orig { text-decoration: line-through; opacity: .7; margin-left: 4px; }
 
+.pc-card-has-nudge {
+  flex-wrap: wrap;
+  border-color: #d4a017;
+  box-shadow: 0 2px 10px rgba(212,160,23,.2);
+}
+.pc-c75-line-note { margin-left: 2px; }
+.pc-c75-nudge {
+  flex: 1 0 100%;
+  margin: 8px 0 0;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #fff3bf;
+  color: #6b3a00;
+  font-size: .98rem;
+  font-weight: 800;
+  line-height: 1.35;
+  border: 1.5px solid #e0b422;
+}
+.pc-float .pc-c75-nudge { margin: 8px 0 10px; }
+.pc-float.is-collapsed.has-c75-nudge .pc-c75-nudge {
+  margin: 0;
+  border: 0;
+  border-top: 1.5px solid #e0b422;
+  border-radius: 0;
+  padding: 10px 14px 12px;
+}
+
+
 .qty-ctrl {
   display: inline-flex; align-items: center; gap: 4px; flex-shrink: 0;
 }

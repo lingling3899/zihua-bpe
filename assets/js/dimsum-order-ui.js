@@ -1126,6 +1126,46 @@
     return n + "套（每套6支26ml）送 " + n + "支12ml";
   }
 
+
+  /** 單件 ZE08（C75）按套裝檔拆價：優先 6 盒 $248，再 3 盒 $148，餘下單盒 $50。Z0008A／Z0008B 套裝行獨立計算。 */
+  var C75_SINGLE_CODE = "ZE08";
+  var C75_UNIT_PRICE = 50;
+  var C75_PACK3_QTY = 3;
+  var C75_PACK3_PRICE = 148;
+  var C75_PACK6_QTY = 6;
+  var C75_PACK6_PRICE = 248;
+  var C75_NUDGE_TEXT = "再落 1 盒可享 6 盒 $248 優惠";
+
+  function priceC75Singles(qty) {
+    var q = Math.max(0, Math.floor(Number(qty) || 0));
+    var packs6 = Math.floor(q / C75_PACK6_QTY);
+    var rem = q % C75_PACK6_QTY;
+    var packs3 = Math.floor(rem / C75_PACK3_QTY);
+    var singles = rem % C75_PACK3_QTY;
+    var amount = round2(packs6 * C75_PACK6_PRICE + packs3 * C75_PACK3_PRICE + singles * C75_UNIT_PRICE);
+    var parts = [];
+    if (packs6 === 1) parts.push("6盒 $" + C75_PACK6_PRICE);
+    else if (packs6 > 1) parts.push(packs6 + "組6盒 $" + (packs6 * C75_PACK6_PRICE));
+    if (packs3 === 1) parts.push("3盒 $" + C75_PACK3_PRICE);
+    else if (packs3 > 1) parts.push(packs3 + "組3盒 $" + (packs3 * C75_PACK3_PRICE));
+    if (singles) parts.push(singles + "盒 $" + (singles * C75_UNIT_PRICE));
+    return {
+      qty: q,
+      packs6: packs6,
+      packs3: packs3,
+      singles: singles,
+      amount: amount,
+      nudge: rem === 5,
+      note: parts.join("＋")
+    };
+  }
+
+  function usesC75PackPrice(st, code) {
+    if (normCode(code) !== C75_SINGLE_CODE) return false;
+    if (st && st.overrides && st.overrides[code] != null && st.overrides[code] !== "") return false;
+    return true;
+  }
+
   function calcTotals(st) {
     var sheets = allSheets();
     var total = 0;
@@ -1138,6 +1178,7 @@
     var redeemCount = 0;
     var nonRedeemCount = 0;
     var cupal9Saved = 0;
+    var c75Nudge = false;
 
     function addQualifiers(amt, flags) {
       var a = round2(amt);
@@ -1211,6 +1252,28 @@
           var apply9 = !redeem && cupal9Applies(it, st, sheet, sec);
           if (p == null) {
             lines.push({ kind: "item", label: entryCode(it) + " " + it.name + " × " + q, amount: null, code: it.code });
+            return;
+          }
+          if (usesC75PackPrice(st, it.code)) {
+            var c75 = priceC75Singles(q);
+            total += c75.amount;
+            addQualifiers(c75.amount, {
+              c1: !redeem && !isSetSku(it.code, sec),
+              joint: isJointCode(it.code),
+              angong: normCode(it.code) === "CU001",
+              oral: isOralCode(it.code, it.name)
+            });
+            var c75Label = entryCode(it) + " " + it.name + " × " + q;
+            if (c75.note && (c75.packs6 || c75.packs3)) c75Label += "（" + c75.note + "）";
+            if (c75.nudge) c75Nudge = true;
+            lines.push({
+              kind: "item",
+              label: c75Label,
+              amount: c75.amount,
+              code: it.code,
+              c75Pack: !!(c75.packs6 || c75.packs3),
+              c75Nudge: c75.nudge
+            });
             return;
           }
           if (it.packQty && it.packPrice) {
@@ -1358,7 +1421,8 @@
       redeemCount: redeemCount,
       nonRedeemCount: nonRedeemCount,
       nmnGiftApplied: nmnGiftApplied,
-      cupal9Saved: round2(cupal9Saved)
+      cupal9Saved: round2(cupal9Saved),
+      c75Nudge: !!c75Nudge
     };
   }
 
@@ -2019,15 +2083,29 @@
       var orig = it.orig != null ? ('<span class="pc-orig">原價 $' + money(it.orig) + "</span>") : "";
       var stockBadge = (window.BPE_Stock && window.BPE_Stock.stockBadgeHtml)
         ? window.BPE_Stock.stockBadgeHtml(it.code) : "";
+      var c75 = usesC75PackPrice(st, it.code) && q > 0 ? priceC75Singles(q) : null;
+      var c75PriceExtra = "";
+      var c75Hint = "";
+      var c75CardCls = "";
+      if (c75 && (c75.packs6 || c75.packs3)) {
+        c75PriceExtra = ' · <span class="pc-price">本行 $' + money(c75.amount) + "</span>";
+        if (c75.note) c75PriceExtra += '<span class="pc-c75-line-note">（' + esc(c75.note) + "）</span>";
+      }
+      if (c75 && c75.nudge) {
+        c75CardCls = " pc-card-has-nudge";
+        c75Hint = '<p class="pc-c75-nudge">' + esc(C75_NUDGE_TEXT) + "</p>";
+      }
       html +=
-        '<div class="pc-card">' +
+        '<div class="pc-card' + c75CardCls + '">' +
           '<div class="pc-thumb" aria-hidden="true">🧴</div>' +
           '<div class="pc-card-body">' +
             "<strong>" + esc(it.name) + "</strong>" +
             '<div class="pc-meta"><span class="pc-xcode" title="X＝入機代號">入機代號 <code>' + esc(entryCode(it)) + '</code></span> · <span class="pc-price">' + esc(priceTxt) + '</span> ' + orig +
+              c75PriceExtra +
               (stockBadge ? (" · " + stockBadge) : "") + '</div>' +
           "</div>" +
           qtyCtrl("item", it.code, q) +
+          c75Hint +
         "</div>";
     });
 
@@ -2163,13 +2241,18 @@
     var hasItems = calc.count > 0;
     var collapsedSummary = "$" + money(pr.payable) + " · 共 " + calc.count + " 件";
 
+    var c75NudgeHtml = calc.c75Nudge
+      ? ('<p class="pc-c75-nudge">' + esc(C75_NUDGE_TEXT) + "</p>")
+      : "";
+
     if (!floatOpen) {
       return (
-        '<div class="pc-float is-collapsed' + (hasItems ? " has-items" : "") + '" id="pcFloat">' +
+        '<div class="pc-float is-collapsed' + (hasItems ? " has-items" : "") + (calc.c75Nudge ? " has-c75-nudge" : "") + '" id="pcFloat">' +
           '<button type="button" class="pc-float-bar" id="btnPcExpand" aria-expanded="false" aria-controls="pcFloatBody">' +
             '<span class="pc-float-bar-sum">' + esc(collapsedSummary) + "</span>" +
             '<span class="pc-float-bar-cta">展開 <span aria-hidden="true">▴</span></span>' +
           "</button>" +
+          c75NudgeHtml +
         "</div>"
       );
     }
@@ -2185,6 +2268,7 @@
           "</button>" +
         "</div>" +
         '<div class="pc-float-body" id="pcFloatBody">' +
+          c75NudgeHtml +
           '<div class="pc-float-total">$' + money(pr.payable) +
             (pr.promo115Applied ? '<span class="pc-senior-tag">滿115減15</span>' : "") +
             (pr.cupal85Applied ? '<span class="pc-senior-tag">關節85折</span>' : "") +
@@ -2948,6 +3032,7 @@
     pricingFrom: function (st, calcLike) {
       return pricing(st || loadState(), calcLike);
     },
-    cupalQualifyingSubtotal: cupalQualifyingSubtotal
+    cupalQualifyingSubtotal: cupalQualifyingSubtotal,
+    priceC75Singles: priceC75Singles
   };
 })();
