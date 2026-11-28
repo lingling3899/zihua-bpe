@@ -2113,6 +2113,183 @@
     return html;
   }
 
+
+  function lookupItemRecord(code) {
+    var c = normCode(code);
+    if (!c) return null;
+    var sheets = allSheets();
+    var si, secs, j, items, k, it;
+    for (si = 0; si < sheets.length; si++) {
+      secs = sheets[si].sections || [];
+      for (j = 0; j < secs.length; j++) {
+        items = secs[j].items || [];
+        for (k = 0; k < items.length; k++) {
+          it = items[k];
+          if (!it) continue;
+          if (normCode(it.code) === c || normCode(it.xCode) === c) return it;
+        }
+      }
+    }
+    return null;
+  }
+
+  function formatCartPicks(picks) {
+    return (picks || []).map(function (p) {
+      if (!p) return "";
+      var code = String(p.code || "").trim();
+      var name = String(p.name || lookupProductName(code) || "").trim();
+      var q = p.qty != null ? p.qty : 1;
+      var txt = code ? code : "";
+      if (name) txt += (txt ? " " : "") + name;
+      txt += " × " + q;
+      return txt;
+    }).filter(Boolean).join("、");
+  }
+
+  function cartLineInfo(L, st) {
+    var kind = (L && L.kind) || "item";
+    var label = String((L && L.label) || "");
+    var parsed = {};
+    var m = label.match(/^([A-Z0-9][A-Z0-9\-_/]{0,24})\s+(.+?)\s+×\s+(\d+)/);
+    if (m) {
+      parsed.code = m[1];
+      parsed.name = m[2];
+      parsed.qty = parseInt(m[3], 10);
+    } else {
+      var m2 = label.match(/^(.*?)\s+×\s+(\d+)/);
+      if (m2) {
+        parsed.name = m2[1];
+        parsed.qty = parseInt(m2[2], 10);
+      }
+    }
+    var code = normCode(L && L.code) || normCode(parsed.code) || "";
+    var rec = code ? lookupItemRecord(code) : null;
+    var displayCode = code;
+    var ctx = null;
+    if ((kind === "set" || kind === "set-note") && L && L.bundleId) {
+      ctx = findBundleContext(L.bundleId);
+      displayCode = (ctx && bundleCode(ctx.bundle)) || L.bundleId || code || "";
+    } else if (rec) {
+      displayCode = entryCode(rec) || code;
+    }
+    var name = String((L && L.name) || "").trim();
+    if (!name && rec && rec.name) name = String(rec.name).trim();
+    if (!name && parsed.name) name = String(parsed.name).replace(/（[^）]*）\s*$/, "").trim();
+    if (!name) name = label || "—";
+    var qty = L && L.qty != null ? L.qty : (L && L.giftQty != null ? L.giftQty : null);
+    if (qty == null && kind === "item" && L && L.code) qty = itemQty(st, L.code);
+    if (qty == null && parsed.qty != null) qty = parsed.qty;
+    if (qty == null) qty = 0;
+    var unit = (kind === "set" || kind === "set-note") ? "套" : "件";
+    var canCancel = kind === "item" || kind === "set" || kind === "set-note";
+    if (kind === "gift" || kind === "discount") canCancel = false;
+    var cancelKind = kind === "set-note" ? "set" : kind;
+    var cancelId = "";
+    if (kind === "item") cancelId = (L && L.code) || code || "";
+    else if (kind === "set" || kind === "set-note") cancelId = (L && L.bundleId) || "";
+    if (!cancelId) canCancel = false;
+    var extraNote = "";
+    var noteM = label.match(/（([^）]+)）\s*$/);
+    if (noteM && (L && (L.c75Pack || L.c75Nudge) || kind === "item")) {
+      if (L && (L.c75Pack || L.c75Nudge)) extraNote = noteM[1];
+    }
+    return {
+      kind: kind,
+      code: displayCode,
+      name: name,
+      qty: qty,
+      unit: unit,
+      amount: L ? L.amount : null,
+      picks: (L && L.picks) || [],
+      canCancel: canCancel,
+      cancelKind: cancelKind,
+      cancelId: cancelId,
+      extraNote: extraNote,
+      isRedeem: !!(L && L.isRedeem)
+    };
+  }
+
+  function clearCartLine(kind, id) {
+    if (!kind || !id) return;
+    if (kind === "set") {
+      var ctx = findBundleContext(id);
+      if (ctx && isPickAnyBundle(ctx.bundle, ctx.section)) {
+        var st = loadState();
+        var picks = getSetPicks(st, id);
+        if (ctx.bundle.useItemPrices) {
+          (picks || []).forEach(function (set) {
+            if (set && set.length) adjustItemQtys(st, set, -1);
+          });
+        }
+        delete st.sets[id];
+        if (st.setPicks) delete st.setPicks[id];
+        saveState(st);
+        applyAutoPromoToggles(st);
+        render();
+        return;
+      }
+    }
+    setQtyValue(kind, id, 0);
+  }
+
+  function renderFloatCart(st, calc) {
+    var lines = ((calc && calc.lines) || []).filter(function (L) {
+      return L && L.kind !== "discount";
+    });
+    if (!lines.length) {
+      return (
+        '<div class="pc-float-cart" aria-label="已揀產品">' +
+          '<h4 class="pc-float-cart-title">已揀產品</h4>' +
+          '<p class="pc-float-cart-empty">尚未揀貨</p>' +
+        "</div>"
+      );
+    }
+    var rows = lines.map(function (L) {
+      var info = cartLineInfo(L, st);
+      var amtTxt;
+      if (info.amount == null) amtTxt = info.kind === "gift" ? "贈品" : "—";
+      else if (info.amount < 0) amtTxt = "−$" + money(Math.abs(info.amount));
+      else amtTxt = "$" + money(info.amount);
+      var picksTxt = formatCartPicks(info.picks);
+      var cls = "pc-float-cart-row";
+      if (info.kind === "gift") cls += " is-gift";
+      if (info.kind === "set-note") cls += " is-set-note";
+      var badge = "";
+      if (info.kind === "gift") badge = '<span class="pc-float-cart-badge">贈品</span>';
+      else if (info.isRedeem) badge = '<span class="pc-float-cart-badge">換購</span>';
+      var actions = "";
+      if (info.canCancel) {
+        actions =
+          '<div class="pc-float-cart-actions">' +
+            qtyCtrl(info.cancelKind, info.cancelId, info.qty) +
+            '<button type="button" class="pc-float-cancel" data-clear-kind="' + esc(info.cancelKind) +
+              '" data-clear-id="' + esc(info.cancelId) + '">取消</button>' +
+          "</div>";
+      }
+      return (
+        '<div class="' + cls + '">' +
+          '<div class="pc-float-cart-main">' +
+            '<div class="pc-float-cart-code">入機貨號 <code>' + esc(info.code || "—") + "</code>" + badge + "</div>" +
+            '<div class="pc-float-cart-name">' + esc(info.name) + "</div>" +
+            (picksTxt ? ('<div class="pc-float-cart-picks">已揀：' + esc(picksTxt) + "</div>") : "") +
+            (info.extraNote ? ('<div class="pc-float-cart-note">' + esc(info.extraNote) + "</div>") : "") +
+            '<div class="pc-float-cart-meta">' +
+              '<span>' + esc(String(info.qty)) + " " + esc(info.unit) + "</span>" +
+              '<span class="pc-float-cart-amt">' + esc(amtTxt) + "</span>" +
+            "</div>" +
+          "</div>" +
+          actions +
+        "</div>"
+      );
+    }).join("");
+    return (
+      '<div class="pc-float-cart" aria-label="已揀產品">' +
+        '<h4 class="pc-float-cart-title">已揀產品</h4>' +
+        '<div class="pc-float-cart-list">' + rows + "</div>" +
+      "</div>"
+    );
+  }
+
   function renderBreakdown(pr, calc) {
     var giftNote = "";
     if (calc && calc.freeCo99 > 0) {
@@ -2269,6 +2446,7 @@
         "</div>" +
         '<div class="pc-float-body" id="pcFloatBody">' +
           c75NudgeHtml +
+          renderFloatCart(st, calc) +
           '<div class="pc-float-total">$' + money(pr.payable) +
             (pr.promo115Applied ? '<span class="pc-senior-tag">滿115減15</span>' : "") +
             (pr.cupal85Applied ? '<span class="pc-senior-tag">關節85折</span>' : "") +
@@ -2785,6 +2963,13 @@
       var editPicksBtn = e.target.closest("[data-edit-picks]");
       if (editPicksBtn) {
         openEditPicksFlow(editPicksBtn.getAttribute("data-edit-picks"));
+        return;
+      }
+      var cancelBtn = e.target.closest(".pc-float-cancel");
+      if (cancelBtn) {
+        var clearKind = cancelBtn.getAttribute("data-clear-kind");
+        var clearId = cancelBtn.getAttribute("data-clear-id");
+        clearCartLine(clearKind, clearId);
         return;
       }
       var btn = e.target.closest(".qty-btn");
