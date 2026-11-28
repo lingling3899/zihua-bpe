@@ -1872,6 +1872,61 @@ body.view-booth3d .wrap { padding-bottom: 8px; }
 .target-recap p { margin: 0; font-size: .82rem; line-height: 1.45; }
 .target-date { margin-top: 6px !important; font-size: .72rem !important; }
 
+.pc-st-suggest {
+  margin: 12px -2px 0;
+  padding: 12px 12px 10px;
+  border-radius: 12px;
+  background: #fff7ed;
+  border: 1px solid #fdba74;
+}
+.pc-st-short {
+  margin: 0;
+  font-size: 1.28rem;
+  line-height: 1.3;
+  font-weight: 800;
+  color: #9a3412;
+  font-variant-numeric: tabular-nums;
+}
+.pc-st-suggest-lead {
+  margin: 8px 0 0;
+  font-size: 1rem;
+  line-height: 1.45;
+  font-weight: 700;
+  color: #7c2d12;
+}
+.pc-st-suggest-list {
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.pc-st-suggest-item {
+  margin: 8px 0 0;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #fff;
+  border: 1px solid #fed7aa;
+  font-size: 1.05rem;
+  line-height: 1.45;
+  font-weight: 700;
+  color: #1f1630;
+}
+.pc-st-suggest-item.is-partial {
+  font-weight: 700;
+  color: #9a3412;
+}
+.pc-st-suggest-empty {
+  margin: 8px 0 0;
+  font-size: .95rem;
+  line-height: 1.45;
+  color: #7c2d12;
+}
+.pc-st-suggest-note {
+  margin: 10px 0 0;
+  font-size: .86rem;
+  line-height: 1.45;
+  color: #9a3412;
+}
+
 
 /* 職員 PIN 切換經手 */
 .staff-switch-modal .field { margin-top: 12px; }
