@@ -1579,7 +1579,64 @@
 
   function matchQ(text) {
     if (!searchQ) return true;
+    var Find = window.BPE_ProductFind;
+    if (Find && Find.recordMatches) return Find.recordMatches({ name: text }, searchQ);
     return String(text || "").toLowerCase().indexOf(searchQ.toLowerCase()) >= 0;
+  }
+
+  function recordMatches(rec) {
+    if (!searchQ) return true;
+    var Find = window.BPE_ProductFind;
+    if (Find && Find.recordMatches) return Find.recordMatches(rec, searchQ);
+    return matchQ(rec.name || rec.label) || matchQ(rec.code) || matchQ(rec.xCode) || matchQ(rec.wfCode) || matchQ(rec.id) || matchQ(rec.barcode);
+  }
+
+  function listFindTargets() {
+    var out = [];
+    allSheets().forEach(function (sheet) {
+      (sheet.sections || []).forEach(function (sec) {
+        (sec.bundles || []).forEach(function (b) {
+          out.push({
+            code: b.code || b.id,
+            xCode: b.xCode || "",
+            wfCode: b.wfCode || "",
+            id: b.id,
+            name: b.label,
+            label: b.label,
+            barcode: b.barcode || ""
+          });
+        });
+        (sec.items || []).forEach(function (it) {
+          if (it.displayOnly) return;
+          out.push({
+            code: it.code,
+            xCode: it.xCode || "",
+            wfCode: it.wfCode || "",
+            name: it.name,
+            barcode: it.barcode || ""
+          });
+        });
+      });
+    });
+    return out;
+  }
+
+  function bindFindTools() {
+    var Find = window.BPE_ProductFind;
+    if (!Find || !Find.bind) return;
+    Find.bind({
+      searchId: "pcSearch",
+      voiceBtnId: "btnPcVoice",
+      scanBtnId: "btnPcScan",
+      statusId: "pcFindStatus",
+      listTargets: listFindTargets,
+      applyQuery: function (q) {
+        searchQ = String(q || "").trim();
+        render();
+        var again = $("pcSearch");
+        if (again) again.value = searchQ;
+      }
+    });
   }
 
   function qtyCtrl(kind, id, val) {
@@ -2042,6 +2099,11 @@
           '<span class="pc-search-ico" aria-hidden="true">🔍</span>' +
           '<input type="search" id="pcSearch" placeholder="搜尋產品名稱或編號" value="' + esc(searchQ) + '" />' +
         "</label>" +
+        '<div class="pc-find-btns">' +
+          '<button type="button" class="pc-find-btn" id="btnPcVoice" aria-pressed="false" aria-label="廣東話錄音搜尋">錄音</button>' +
+          '<button type="button" class="pc-find-btn" id="btnPcScan" aria-label="掃條碼或 QR 搜尋產品">掃條碼</button>' +
+        "</div>" +
+        '<p class="pc-find-status" id="pcFindStatus" role="status"></p>' +
         '<div class="cat-chips" role="tablist">' + chips + "</div>" +
       "</div>"
     );
@@ -2056,13 +2118,13 @@
     }
 
     (sec.bundles || []).forEach(function (b) {
-      if (searchQ && !matchQ(b.label) && !matchQ(b.id) && !matchQ(b.code)) return;
+      if (searchQ && !recordMatches({ label: b.label, id: b.id, code: b.code, xCode: b.xCode, wfCode: b.wfCode, barcode: b.barcode })) return;
       var q = setQty(st, b.id);
       var priceLabel = b.useItemPrices ? "按單品／買3送1" : ("$" + money(b.setPrice) + "／套");
       var picksLine = isPickAnyBundle(b, sec) ? picksSummaryHtml(st, b.id, q) : "";
       var codeTxt = bundleCode(b);
       html +=
-        '<div class="pc-card">' +
+        '<div class="pc-card" data-find-code="' + esc(b.code || b.id || "") + '">' +
           '<div class="pc-thumb" aria-hidden="true">📦</div>' +
           '<div class="pc-card-body">' +
             "<strong>" + esc(b.label) + "</strong>" +
@@ -2076,7 +2138,7 @@
 
     (sec.items || []).forEach(function (it) {
       if (it.displayOnly) return;
-      if (searchQ && !matchQ(it.name) && !matchQ(it.code) && !matchQ(it.xCode)) return;
+      if (searchQ && !recordMatches({ name: it.name, code: it.code, xCode: it.xCode, wfCode: it.wfCode, barcode: it.barcode })) return;
       var q = itemQty(st, it.code);
       var p = unitPrice(it, st);
       var priceTxt = p == null ? "待填" : ("$" + money(p) + "／" + (it.unit || "件"));
@@ -2096,7 +2158,7 @@
         c75Hint = '<p class="pc-c75-nudge">' + esc(C75_NUDGE_TEXT) + "</p>";
       }
       html +=
-        '<div class="pc-card' + c75CardCls + '">' +
+        '<div class="pc-card' + c75CardCls + '" data-find-code="' + esc(it.code || "") + '">' +
           '<div class="pc-thumb" aria-hidden="true">🧴</div>' +
           '<div class="pc-card-body">' +
             "<strong>" + esc(it.name) + "</strong>" +
@@ -2592,6 +2654,7 @@
         }
       });
     }
+    bindFindTools();
   }
 
   function setQtyValue(kind, id, val) {

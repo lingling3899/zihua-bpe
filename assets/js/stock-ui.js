@@ -100,6 +100,7 @@
           unit: String(it.unit || "件").trim() || "件",
           qty: qty,
           price: price,
+          barcode: it.barcode ? String(it.barcode).trim() : "",
           custom: true
         };
       });
@@ -639,7 +640,8 @@
         qtyUnknown: unknown,
         custom: !!it.custom,
         price: it.price,
-        note: it.note || ""
+        note: it.note || "",
+        barcode: it.barcode ? String(it.barcode).trim() : ""
       };
     });
   }
@@ -781,6 +783,8 @@
     var s = seed();
     var rows = listAll().filter(function (r) {
       if (!searchQ) return true;
+      var Find = window.BPE_ProductFind;
+      if (Find && Find.recordMatches) return Find.recordMatches(r, searchQ);
       var q = searchQ.toLowerCase();
       return (
         String(r.code).toLowerCase().indexOf(q) >= 0 ||
@@ -810,6 +814,11 @@
           '<span class="pc-search-ico" aria-hidden="true">🔍</span>' +
           '<input type="search" id="stockSearch" placeholder="搜入機代號／名稱／分類" value="' + esc(searchQ) + '" />' +
         "</label>" +
+        '<div class="pc-find-btns">' +
+          '<button type="button" class="pc-find-btn" id="btnStockVoice" aria-pressed="false" aria-label="廣東話錄音搜尋">錄音</button>' +
+          '<button type="button" class="pc-find-btn" id="btnStockScan" aria-label="掃條碼或 QR 搜尋產品">掃條碼</button>' +
+        "</div>" +
+        '<p class="pc-find-status" id="stockFindStatus" role="status"></p>' +
         '<div class="btn-row stock-actions">' +
           '<button type="button" class="primary" id="btnStockAddToggle">' +
             (showAddForm ? "收起加產品" : "＋ 加產品") +
@@ -929,6 +938,21 @@
         if (again) {
           again.focus();
           try { again.setSelectionRange(pos, pos); } catch (e) {}
+        }
+      });
+    }
+    if (window.BPE_ProductFind && window.BPE_ProductFind.bind) {
+      window.BPE_ProductFind.bind({
+        searchId: "stockSearch",
+        voiceBtnId: "btnStockVoice",
+        scanBtnId: "btnStockScan",
+        statusId: "stockFindStatus",
+        listTargets: listAll,
+        applyQuery: function (q) {
+          searchQ = String(q || "").trim();
+          renderPanel();
+          var again = $("stockSearch");
+          if (again) again.value = searchQ;
         }
       });
     }
