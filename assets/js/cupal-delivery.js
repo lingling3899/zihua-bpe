@@ -466,6 +466,11 @@
       if (!Array.isArray(list)) list = [];
       list.unshift(order);
       localStorage.setItem(LS_ORDERS, JSON.stringify(list.slice(0, 100)));
+      state.form = {
+        name: "", gender: "", birthY: "", birthM: "", phone: "", email: "",
+        region: "香港", district: "", estate: "", block: "", floor: "", flat: "",
+        promoter: "", remark: "", agree: false
+      };
     } catch (e) {}
     var giftLine = giftText(plan);
     var itemSummary = items.map(function (it) {
@@ -475,6 +480,7 @@
       (itemSummary ? ("\n" + itemSummary) : "") +
       "\n合計 $" + money(total) + (giftLine ? ("\n贈品：" + giftLine) : "") +
       "\n職員可稍後匯出跟進。");
+    render();
   }
 
   function exportCsv() {
