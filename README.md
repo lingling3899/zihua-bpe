@@ -4,7 +4,7 @@
 
 ## 預覽
 
-GitHub Pages：<https://lingling3899.github.io/zihua-bpe/?v=20261105r>
+GitHub Pages：<https://lingling3899.github.io/zihua-bpe/?v=20261130d>
 
 本機：
 
@@ -17,7 +17,7 @@ python3 -m http.server 8766
 
 1. **3D 展位** — Three.js 立體展位（自動轉／拖轉）
 2. **展位地圖** — 維園場次提示
-3. **產品計數** — 搜尋／分類／加減／銀髮 95 折／滿額禮遇／預訂
+3. **產品計數** — 搜尋／分類／加減／掃盒上條碼入車／銀髮 95 折／滿額禮遇／預訂
 4. **抽獎遊戲** — 輪盤／乒乓球／翻牌對對胡（示意）
 5. **宅配入會** — CUPAL Health 宅配訂購表
 6. **推廣員更表** — 按日期／按人；職員可編輯

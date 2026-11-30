@@ -1641,6 +1641,30 @@
         render();
         var again = $("pcSearch");
         if (again) again.value = searchQ;
+      },
+      addToCartOnScan: true,
+      addToCart: function (hit) {
+        var name = (hit && (hit.name || hit.label)) || "";
+        if (hit && hit.id) {
+          if (typeof isPickAnyId === "function" && isPickAnyId(hit.id)) {
+            floatOpen = true;
+            openPickModal(hit.id, { mode: "add" });
+            return { ok: false, reason: "pick-opened", code: hit.code || hit.id, name: name };
+          }
+          var curSet = setQty(loadState(), hit.id);
+          floatOpen = true;
+          setQtyValue("set", hit.id, curSet + 1);
+          return { ok: true, code: hit.code || hit.id, name: name, qty: curSet + 1 };
+        }
+        var code = hit && hit.code;
+        if (!code) return { ok: false, reason: "no-code" };
+        var cur = itemQty(loadState(), code);
+        if (isRedeemCode(code) && cur >= 1) {
+          return { ok: false, reason: "redeem-limit", code: code, name: name || code, qty: cur };
+        }
+        floatOpen = true;
+        setQtyValue("item", code, cur + 1);
+        return { ok: true, code: code, name: name || code, qty: cur + 1 };
       }
     });
   }

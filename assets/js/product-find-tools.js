@@ -132,6 +132,8 @@
     for (var i = 0; i < fields.length; i++) {
       if (fieldHits(fields[i], needles)) return true;
     }
+    var look = lookupBarcode(q);
+    if (look && look.type === "hit" && look.sku && recHasCode(rec, look.sku)) return true;
     return false;
   }
 
@@ -147,10 +149,52 @@
     return false;
   }
 
+  function barcodeDigits(raw) {
+    return String(raw || "").replace(/\D/g, "");
+  }
+
+  function normalizeEan(raw) {
+    var d = barcodeDigits(raw);
+    if (d.length === 12) d = "0" + d;
+    return d;
+  }
+
+  function lookupBarcode(raw) {
+    var data = window.BPE_BARCODE_MAP || {};
+    var ean = normalizeEan(raw);
+    if (!ean || ean.length < 8) return null;
+    if (data.conflicts && data.conflicts[ean]) {
+      return { type: "conflict", ean: ean, info: data.conflicts[ean] };
+    }
+    if (data.map && Object.prototype.hasOwnProperty.call(data.map, ean)) {
+      return { type: "hit", ean: ean, sku: String(data.map[ean] || "") };
+    }
+    return null;
+  }
+
+  function recHasCode(rec, sku) {
+    var want = compact(sku);
+    if (!want || !rec) return false;
+    var keys = [rec.code, rec.xCode, rec.wfCode, rec.id];
+    if (Array.isArray(rec.aliases)) keys = keys.concat(rec.aliases);
+    keys = keys.concat(aliasKeysFor(rec.code), aliasKeysFor(rec.xCode), aliasKeysFor(rec.wfCode));
+    for (var i = 0; i < keys.length; i++) {
+      if (keys[i] && compact(keys[i]) === want) return true;
+    }
+    return false;
+  }
+
   function findScanHit(scanned, list) {
     var items = list || [];
-    for (var i = 0; i < items.length; i++) {
-      if (exactKeyMatch(items[i], scanned)) return items[i];
+    var look = lookupBarcode(scanned);
+    if (look && look.type === "hit" && look.sku) {
+      for (var i = 0; i < items.length; i++) {
+        if (recHasCode(items[i], look.sku) || exactKeyMatch(items[i], look.sku)) return items[i];
+      }
+      return null;
+    }
+    for (var j = 0; j < items.length; j++) {
+      if (exactKeyMatch(items[j], scanned)) return items[j];
     }
     return null;
   }
@@ -418,16 +462,52 @@
     if (!value) return;
     scanRunning = false;
     var list = sessionOpts && typeof sessionOpts.listTargets === "function" ? (sessionOpts.listTargets() || []) : [];
+    var look = lookupBarcode(value);
     var hit = findScanHit(value, list);
     stopScan();
+    if (look && look.type === "conflict") {
+      var labels = (look.info && look.info.labels) || [];
+      var hint = (look.info && look.info.hint) || "請用貨號手動處理。";
+      var cartNote = sessionOpts && sessionOpts.addToCartOnScan
+        ? "未有自動加入購物車，以免加錯貨。"
+        : "未有自動對應該貨。";
+      setStatus(
+        "掃到條碼 " + look.ean + "，但對照表上同時寫咗：" + labels.join("；") + "。" + cartNote + hint,
+        true
+      );
+      return;
+    }
     if (hit) {
       var q = hit.code || hit.xCode || value;
-      setStatus("已掃到：" + (hit.name || hit.label || q) + "（" + q + "）", false);
+      var name = hit.name || hit.label || q;
+      if (sessionOpts && sessionOpts.addToCartOnScan && typeof sessionOpts.addToCart === "function") {
+        var result = sessionOpts.addToCart(hit, value) || {};
+        if (result.ok) {
+          var qtyTxt = result.qty != null ? ("，現在 " + result.qty + " 件") : "";
+          setStatus("已加入購物車：" + (result.name || name) + "（" + (result.code || q) + "）" + qtyTxt, false);
+        } else if (result.reason === "redeem-limit") {
+          setStatus("已掃到：" + name + "（" + q + "）。換購每款每張單限換 1 件，冇再加。", true);
+        } else if (result.reason === "pick-opened") {
+          setStatus("已掃到套裝：" + name + "（" + q + "）。請揀實際貨號。", false);
+        } else {
+          setStatus("已掃到：" + name + "（" + q + "），但未能加入購物車。請手動加 1 件。", true);
+        }
+        return;
+      }
+      setStatus("已掃到：" + name + "（" + q + "）", false);
       applyQuery(q, { source: "scan", raw: value, hit: hit });
       return;
     }
+    if (look && look.type === "hit") {
+      setStatus(
+        "條碼 " + look.ean + " 對照到貨號 " + look.sku + "，但呢一頁名單搵唔到呢件貨。未有加入購物車。",
+        true
+      );
+      return;
+    }
+    var missHint = sessionOpts && sessionOpts.addToCartOnScan ? "未有加入購物車。" : "未有篩選貨品。";
     setStatus(
-      "掃到「" + value + "」，但搵唔到對應貨品。而家未有盒上條碼（EAN）對照表，請改用名稱或入機代號搜尋。",
+      "掃到「" + value + "」，但搵唔到對應貨品。" + missHint + "請用名稱或入機代號搜尋。",
       true
     );
   }
@@ -648,6 +728,7 @@
     normalizeSpokenQuery: normalizeSpokenQuery,
     recordMatches: recordMatches,
     findScanHit: findScanHit,
+    lookupBarcode: lookupBarcode,
     bind: bind,
     isListening: function () { return listening; },
     stopVoice: function () { stopVoice(); },
