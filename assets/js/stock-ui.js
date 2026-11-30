@@ -602,6 +602,7 @@
   }
 
   function resetToSeed() {
+    if (!isAdmin()) return;
     try { localStorage.removeItem(LS_KEY); } catch (e) {}
     // 只清人手「改剩餘」覆寫；剩餘改返跟 到場−售出（試機用總預）。補貨／已售／職員加貨保留。
   }
@@ -660,6 +661,7 @@
   }
 
   function addProduct(fields) {
+    if (!isAdmin()) return { ok: false, error: "加產品只限管理員" };
     var code = String((fields && fields.code) || "").trim().toUpperCase();
     var name = String((fields && fields.name) || "").trim();
     var qty = Math.max(0, Math.floor(Number((fields && fields.qty) != null ? fields.qty : 0) || 0));
@@ -699,6 +701,7 @@
   }
 
   function removeProduct(code) {
+    if (!isAdmin()) return false;
     var c = String(code || "").trim().toUpperCase();
     if (!c) return false;
     var list = loadExtras().filter(function (it) { return it.code !== c; });
@@ -746,6 +749,7 @@
   }
 
   function exportCsv() {
+    if (!isAdmin()) return;
     var rows = listAll();
     var lines = ["code,xCode,wfCode,category,name,unit,seed_qty,seed_first_drop,restock,sold,remaining,custom"];
     rows.forEach(function (r) {
@@ -820,14 +824,16 @@
         "</div>" +
         '<p class="pc-find-status" id="stockFindStatus" role="status"></p>' +
         '<div class="btn-row stock-actions">' +
-          '<button type="button" class="primary" id="btnStockAddToggle">' +
-            (showAddForm ? "收起加產品" : "＋ 加產品") +
-          "</button>" +
-          '<button type="button" class="btn-ghost" id="btnStockExport">匯出 CSV</button>' +
-          '<button type="button" class="btn-ghost" id="btnStockReset">重設剩餘覆寫</button>' +
+          (isAdmin()
+            ? ('<button type="button" class="primary" id="btnStockAddToggle">' +
+                (showAddForm ? "收起加產品" : "＋ 加產品") +
+              "</button>" +
+              '<button type="button" class="btn-ghost" id="btnStockExport">匯出 CSV</button>' +
+              '<button type="button" class="btn-ghost" id="btnStockReset">重設剩餘覆寫</button>')
+            : '<p class="muted stock-staff-hint">職員可以睇存貨同補貨；加產品、改總預／剩餘同匯出只限管理員。</p>') +
         "</div>" +
       "</div>";
-    if (showAddForm) {
+    if (showAddForm && isAdmin()) {
       html +=
         '<form class="stock-add-form" id="stockAddForm">' +
           '<p class="stock-add-title">加新產品到存貨表</p>' +
@@ -856,11 +862,12 @@
         '<table class="stock-table">' +
           '<thead><tr>' +
             '<th title="X＝入機代號">X／入機代號</th>' +
-            "<th>產品</th><th>總預</th><th>補貨</th><th>已售</th><th>剩餘</th><th>改剩餘</th>" +
+            "<th>產品</th><th>總預</th><th>補貨</th><th>已售</th><th>剩餘</th>" +
+            (isAdmin() ? "<th>改剩餘</th>" : "") +
           "</tr></thead>" +
           "<tbody>";
     if (!rows.length) {
-      html += '<tr><td colspan="7" class="muted">搵唔到</td></tr>';
+      html += '<tr><td colspan="' + (isAdmin() ? "7" : "6") + '" class="muted">搵唔到</td></tr>';
     } else {
       rows.forEach(function (r) {
         var remNull = r.remaining == null;
@@ -885,7 +892,7 @@
               (r.price != null ? (" · $" + esc(String(r.price))) : "") +
               (r.qtyUnknown ? " · 總預未填，填剩餘後先擋結算" : "") +
               "</div>" +
-              (r.custom
+              (r.custom && isAdmin()
                 ? ('<button type="button" class="stock-del" data-del-code="' + esc(r.code) + '">刪除加貨</button>')
                 : "") +
             "</td>" +
@@ -919,9 +926,11 @@
             "</td>" +
             '<td class="num" title="售出">' + esc(soldTxt) + "</td>" +
             '<td class="num stock-rem" title="' + (trialOn && !r.qtyUnknown ? "試機註：剩餘=總預−售出" : "到場剩餘（補貨−售出）") + '">' + esc(remTxt) + "</td>" +
-            '<td><input class="stock-edit" type="number" min="0" step="1" inputmode="numeric" ' +
-              'data-code="' + esc(r.code) + '" data-qty-unknown="' + (r.qtyUnknown ? "1" : "0") + '" ' +
-              'value="' + (remNull ? "" : esc(String(r.remaining))) + '" placeholder="未填" aria-label="剩餘庫存 ' + esc(r.name) + '" /></td>' +
+            (isAdmin()
+              ? ('<td><input class="stock-edit" type="number" min="0" step="1" inputmode="numeric" ' +
+                  'data-code="' + esc(r.code) + '" data-qty-unknown="' + (r.qtyUnknown ? "1" : "0") + '" ' +
+                  'value="' + (remNull ? "" : esc(String(r.remaining))) + '" placeholder="未填" aria-label="剩餘庫存 ' + esc(r.name) + '" /></td>')
+              : "") +
           "</tr>";
       });
     }
@@ -991,6 +1000,7 @@
     if (addForm) {
       addForm.addEventListener("submit", function (e) {
         e.preventDefault();
+        if (!isAdmin()) return;
         var msg = $("stockAddMsg");
         var res = addProduct({
           code: ($("stockAddCode") || {}).value,
@@ -1015,6 +1025,7 @@
     }
     root.querySelectorAll(".stock-del").forEach(function (btn) {
       btn.addEventListener("click", function () {
+        if (!isAdmin()) return;
         var code = btn.getAttribute("data-del-code");
         if (!code) return;
         if (!confirm("刪除職員加貨「" + code + "」？剩餘覆寫一併清除。")) return;
@@ -1025,6 +1036,7 @@
     });
     root.querySelectorAll(".stock-edit").forEach(function (inp) {
       inp.addEventListener("change", function () {
+        if (!isAdmin()) return;
         var code = inp.getAttribute("data-code");
         var raw = String(inp.value == null ? "" : inp.value).trim();
         if (raw === "" && inp.getAttribute("data-qty-unknown") === "1") {

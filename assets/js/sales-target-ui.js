@@ -637,7 +637,7 @@
       return (
         '<div class="pc-sales-target" id="pcSalesTarget">' +
           '<div class="pc-st-head"><strong>今日營業</strong><span class="pc-st-amt">$' + esc(money(sold)) + "</span></div>" +
-          '<p class="pc-st-hint muted">尚未設定今日目標 · 職員選單 → 營業目標</p>' +
+          '<p class="pc-st-hint muted">尚未設定今日目標' + (isAdmin() ? ' · 職員選單 → 營業目標' : '') + '</p>' +
         "</div>"
       );
     }

@@ -16,8 +16,7 @@
     return window.BPE_OFFICE_ROSTER_SEED || null;
   }
 
-  function isStaff() {
-    /* 此處 isStaff＝管理員可見備註／補鐘（PIN 職員唔見） */
+  function isAdmin() {
     if (window.ZihuaStaffAuth && window.ZihuaStaffAuth.isAdmin) {
       return !!window.ZihuaStaffAuth.isAdmin();
     }
@@ -25,11 +24,13 @@
     return !!(a && a.isLoggedIn && a.isLoggedIn());
   }
 
+  /* 此處 isStaff＝管理員可見備註／補鐘（一般職員只可睇更表） */
+  function isStaff() {
+    return isAdmin();
+  }
+
   function canOperate() {
-    if (window.ZihuaStaffAuth && window.ZihuaStaffAuth.canOperate) {
-      return !!window.ZihuaStaffAuth.canOperate();
-    }
-    return isStaff();
+    return isAdmin();
   }
 
   function esc(s) {
@@ -693,8 +694,8 @@
   function renderBuchongLock() {
     return (
       '<section class="roster-card office-buchong-lock">' +
-        "<h3>補鐘統計 · 職員專用</h3>" +
-        '<p class="muted">請管理員登入後查看。</p>' +
+        "<h3>補鐘統計 · 管理員專用</h3>" +
+        '<p class="muted">補鐘統計只限管理員。職員可以睇更表，但唔可以計補鐘或匯出。</p>' +
         '<div class="btn-row" style="margin-top:12px">' +
           '<button type="button" class="btn-primary primary" data-office-login="1">🔒 職員登入</button>' +
         "</div>" +

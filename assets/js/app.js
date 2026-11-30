@@ -54,7 +54,6 @@
       html =
         '<button type="button" role="menuitem" data-dd-action="stock">📦 庫存／存貨表</button>' +
         '<button type="button" role="menuitem" data-dd-action="restock">📋 補貨表</button>' +
-        '<button type="button" role="menuitem" data-dd-action="order-stats">📊 單據統計</button>' +
         '<button type="button" role="menuitem" data-dd-action="staff-switch">🔄 切換經手職員</button>' +
         '<button type="button" role="menuitem" data-dd-action="staff-logout" class="dd-logout">🚪 職員登出</button>';
     }
@@ -128,7 +127,7 @@
     msg.classList.toggle("login-msg-error", !!isError);
   }
 
-  /* 訪客預設開職員 PIN 切換；連去管理員 Google 登入 */
+  /* 訪客預設開職員密碼登入；連去管理員 Google 登入 */
   function openLogin() {
     if (staffAuth() && staffAuth().openStaffSwitchModal) {
       staffAuth().openStaffSwitchModal();
@@ -266,8 +265,8 @@
       return;
     }
     if (act === "order-stats") {
-      if (!canOperate()) {
-        openLogin();
+      if (!isAdmin()) {
+        if (!canOperate()) openLogin();
         return;
       }
       if (window.BPE_DimsumOrderUI && window.BPE_DimsumOrderUI.openOrderStats) {

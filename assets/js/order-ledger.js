@@ -556,6 +556,8 @@
   }
 
   function voidOrder(id) {
+    var admin = window.ZihuaStaffAuth && window.ZihuaStaffAuth.isAdmin && window.ZihuaStaffAuth.isAdmin();
+    if (!admin) return { ok: false, error: "作廢單據只限管理員。" };
     var want = String(id || "");
     var list = loadAllOrders();
     var order = null;
@@ -776,6 +778,8 @@
   }
 
   function downloadStatsCsv(range) {
+    var admin = window.ZihuaStaffAuth && window.ZihuaStaffAuth.isAdmin && window.ZihuaStaffAuth.isAdmin();
+    if (!admin) return;
     var text = exportStatsCsv(range);
     var blob = new Blob([text], { type: "text/csv;charset=utf-8" });
     var a = document.createElement("a");

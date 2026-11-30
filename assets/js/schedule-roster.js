@@ -424,11 +424,11 @@
 
     var footerNote;
     if (kind === "promoter") {
-      footerNote = '<p class="claim-safe">已按最新更表載入；職員登入後可加減／改更。本機改動會跟種子版本保存。</p>';
+      footerNote = '<p class="claim-safe">已按最新更表載入；管理員登入後可加減／改更。本機改動會跟種子版本保存。</p>';
     } else if (isAdmin()) {
       footerNote = '<p class="claim-safe">暫定 Office roster · 內部參考 · 唔係正式 claim 金額。Set Up 12/10–11 不計入合計。登入職員可加減更同拍照參考；只儲喺呢部機，兩部機唔會同步。</p>';
     } else if (canOperateOffice()) {
-      footerNote = '<p class="claim-safe">登入後可加減更／拍照作參考；改動只儲喺呢部機，兩部機唔會同步。</p>';
+      footerNote = '<p class="claim-safe">職員可以睇更表；加減更、補鐘計算／匯出只限管理員。改動只儲喺呢部機，兩部機唔會同步。</p>';
     } else {
       /* 訪客唔顯示 Office 說明／remark；職員後台先有 */
       footerNote = "";

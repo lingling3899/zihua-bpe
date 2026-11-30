@@ -2391,3 +2391,6 @@ body.find-scan-open { overflow: hidden; }
   text-align: center;
 }
 .idle-logout-toast.hidden { display: none; }
+
+.login-google-fallback-note { margin: 0 0 12px; font-size: .88rem; }
+.google-signin-slot .email-auth-btn + .email-auth-btn { margin-top: 8px; }

@@ -173,6 +173,7 @@
   }
 
   function exportCsv() {
+    if (!isAdmin()) return;
     var draft = readFormIntoDraft();
     if (!requireHeader(draft)) {
       renderPanel();
@@ -428,7 +429,7 @@
         "</label>" +
         '<div class="btn-row stock-actions restock-actions">' +
           '<button type="button" class="primary" id="btnRestockSave">儲存本機</button>' +
-          '<button type="button" class="btn-ghost" id="btnRestockExport">匯出 CSV</button>' +
+          (isAdmin() ? '<button type="button" class="btn-ghost" id="btnRestockExport">匯出 CSV</button>' : '') +
           '<button type="button" class="btn-ghost" id="btnRestockPrint">列印／預覽</button>' +
           '<button type="button" class="btn-ghost" id="btnRestockFillPcs">用箱數填件數</button>' +
           '<button type="button" class="btn-ghost" id="btnRestockApplyStock">登記補貨＋到庫存</button>' +

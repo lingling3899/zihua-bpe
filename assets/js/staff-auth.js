@@ -1,8 +1,9 @@
-/* 職員 PIN 限權登入：賣貨／補貨／睇存貨；PIN 清單只管理員可見 */
+/* 職員名稱＋密碼登入：賣貨／補貨／睇存貨；帳號一覽只管理員可見（唔顯示密碼） */
 (function () {
   "use strict";
 
   var STAFF_KEY = "zihua_bpe_staff_session_v1";
+  var DEFAULT_ITER = 100000;
 
   function $(id) { return document.getElementById(id); }
 
@@ -82,20 +83,84 @@
     return isGoogleAdmin() || isStaff();
   }
 
-  function loginStaff(id, pin) {
+  function hexToBytes(hex) {
+    var s = String(hex || "");
+    if (s.length % 2) return new Uint8Array(0);
+    var out = new Uint8Array(s.length / 2);
+    for (var i = 0; i < out.length; i++) {
+      out[i] = parseInt(s.substr(i * 2, 2), 16);
+    }
+    return out;
+  }
+
+  function bytesToHex(buf) {
+    var bytes = new Uint8Array(buf);
+    var out = "";
+    for (var i = 0; i < bytes.length; i++) {
+      out += bytes[i].toString(16).padStart(2, "0");
+    }
+    return out;
+  }
+
+  function safeEqualHex(a, b) {
+    var x = String(a || "").toLowerCase();
+    var y = String(b || "").toLowerCase();
+    if (x.length !== y.length) return false;
+    var diff = 0;
+    for (var i = 0; i < x.length; i++) {
+      diff |= x.charCodeAt(i) ^ y.charCodeAt(i);
+    }
+    return diff === 0;
+  }
+
+  function hashPassword(password, saltHex, iter) {
+    if (!window.crypto || !crypto.subtle) {
+      return Promise.reject(new Error("crypto"));
+    }
+    var iterations = Math.max(10000, Number(iter) || DEFAULT_ITER);
+    var enc = new TextEncoder();
+    return crypto.subtle
+      .importKey("raw", enc.encode(String(password)), "PBKDF2", false, ["deriveBits"])
+      .then(function (key) {
+        return crypto.subtle.deriveBits(
+          {
+            name: "PBKDF2",
+            hash: "SHA-256",
+            salt: hexToBytes(saltHex),
+            iterations: iterations
+          },
+          key,
+          256
+        );
+      })
+      .then(function (bits) {
+        return bytesToHex(bits);
+      });
+  }
+
+  function loginStaff(id, password) {
     var acc = findAccount(id);
     if (!acc) {
-      return { ok: false, error: "請選擇職員編號。" };
+      return Promise.resolve({ ok: false, error: "請選擇職員編號。" });
     }
-    var entered = String(pin == null ? "" : pin).trim();
+    var entered = String(password == null ? "" : password);
     if (!entered) {
-      return { ok: false, error: "請輸入 PIN。" };
+      return Promise.resolve({ ok: false, error: "請輸入密碼。" });
     }
-    if (entered !== String(acc.pin)) {
-      return { ok: false, error: "PIN 不正確，請再試。" };
+    if (!acc.salt || !acc.passHash) {
+      return Promise.resolve({ ok: false, error: "呢個帳號未設定密碼，請聯絡管理員。" });
     }
-    setStaffSession(acc);
-    return { ok: true, staff: getStaff() };
+    return hashPassword(entered, acc.salt, acc.iter)
+      .then(function (hex) {
+        if (!safeEqualHex(hex, acc.passHash)) {
+          return { ok: false, error: "密碼不正確，請再試。" };
+        }
+        setStaffSession(acc);
+        return { ok: true, staff: getStaff() };
+      })
+      .catch(function () {
+        return { ok: false, error: "呢部裝置未能核對密碼，請用 HTTPS 嘅官方連結再試。" };
+      });
   }
 
   function getPosLabel() {
@@ -150,7 +215,7 @@
       opts +=
         '<option value="' + esc(a.id) + '"' +
         (a.id === curId ? " selected" : "") +
-        ">" + esc(a.label) + "</option>";
+        ">" + esc(a.id) + " · " + esc(a.label) + "</option>";
     });
     sel.innerHTML = opts;
   }
@@ -159,10 +224,10 @@
     var modal = $("staffSwitchModal");
     if (!modal) return;
     var title = $("staffSwitchTitle");
-    if (title) title.textContent = "切換經手職員 · " + getPosLabel();
+    if (title) title.textContent = "職員登入 · " + getPosLabel();
     fillStaffSelect();
-    var pin = $("staffSwitchPin");
-    if (pin) pin.value = "";
+    var pw = $("staffSwitchPassword") || $("staffSwitchPin");
+    if (pw) pw.value = "";
     showStaffMsg("");
     modal.classList.remove("hidden");
     setTimeout(function () {
@@ -176,21 +241,28 @@
   function closeStaffSwitchModal() {
     var modal = $("staffSwitchModal");
     if (modal) modal.classList.add("hidden");
+    var pw = $("staffSwitchPassword") || $("staffSwitchPin");
+    if (pw) pw.value = "";
     showStaffMsg("");
   }
 
   function confirmStaffSwitch() {
     var sel = $("staffSwitchId");
-    var pin = $("staffSwitchPin");
+    var pw = $("staffSwitchPassword") || $("staffSwitchPin");
     var id = sel ? sel.value : "";
-    var pinVal = pin ? pin.value : "";
-    var result = loginStaff(id, pinVal);
-    if (!result.ok) {
-      showStaffMsg(result.error || "登入失敗", true);
-      return;
-    }
-    closeStaffSwitchModal();
-    refreshShell();
+    var passVal = pw ? pw.value : "";
+    var confirmBtn = $("btnConfirmStaffSwitch");
+    if (confirmBtn) confirmBtn.disabled = true;
+    showStaffMsg("核對緊密碼…", false);
+    loginStaff(id, passVal).then(function (result) {
+      if (confirmBtn) confirmBtn.disabled = false;
+      if (!result.ok) {
+        showStaffMsg(result.error || "登入失敗", true);
+        return;
+      }
+      closeStaffSwitchModal();
+      refreshShell();
+    });
   }
 
   function openAdminLoginFromStaff() {
@@ -222,7 +294,7 @@
           "<h3>職員帳號一覽</h3>" +
           '<button type="button" class="btn-ghost" id="btnCloseStaffRoster">關閉</button>' +
         "</div>" +
-        '<p class="muted staff-roster-note">只限管理員（cherry3899）可見。切換經手職員後唔會顯示呢份清單。</p>' +
+        '<p class="muted staff-roster-note">只限管理員可見。呢度唔會顯示密碼。切換經手職員後唔會顯示呢份清單。</p>' +
         '<div id="staffRosterRoot"></div>' +
       "</div>";
     document.body.appendChild(d);
@@ -241,7 +313,6 @@
             "<td><code>" + esc(a.id) + "</code></td>" +
             "<td>" + esc(a.label) + "</td>" +
             "<td>" + esc(a.role) + "</td>" +
-            "<td><code>" + esc(a.pin) + "</code></td>" +
           "</tr>"
         );
       })
@@ -249,9 +320,9 @@
     root.innerHTML =
       '<div class="stock-table-wrap">' +
         '<table class="stock-table staff-roster-table">' +
-          "<thead><tr><th>編號</th><th>顯示名</th><th>角色</th><th>PIN</th></tr></thead>" +
+          "<thead><tr><th>登入名稱</th><th>顯示名</th><th>角色</th></tr></thead>" +
           "<tbody>" +
-          (rows || '<tr><td colspan="4" class="muted">未有帳號</td></tr>') +
+          (rows || '<tr><td colspan="3" class="muted">未有帳號</td></tr>') +
           "</tbody>" +
         "</table>" +
       "</div>";
@@ -302,9 +373,9 @@
         openAdminLoginFromStaff();
       });
     }
-    var pin = $("staffSwitchPin");
-    if (pin) {
-      pin.addEventListener("keydown", function (e) {
+    var pw = $("staffSwitchPassword") || $("staffSwitchPin");
+    if (pw) {
+      pw.addEventListener("keydown", function (e) {
         if (e.key === "Enter") {
           e.preventDefault();
           confirmStaffSwitch();

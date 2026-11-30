@@ -1,12 +1,24 @@
-/* 職員登入：撳 cherry3899@gmail.com 電郵認證即可入（只限呢個地址） */
+/* 管理員登入：真正 Google Identity Services；只限核准電郵 */
 (function () {
   "use strict";
 
   var SESSION_KEY = "zihua_bpe_admin_session";
   var EMAIL_KEY = "zihua_bpe_admin_email";
-  var ALLOWED_EMAIL = "cherry3899@gmail.com";
+  var ALLOWED_EMAILS = ["cherry3899@gmail.com", "lingling3899@gmail.com"];
   var gisReady = false;
   var gisInitDone = false;
+
+  function normalizeEmail(s) {
+    return String(s || "").trim().toLowerCase();
+  }
+
+  function isAllowedEmail(email) {
+    return ALLOWED_EMAILS.indexOf(normalizeEmail(email)) >= 0;
+  }
+
+  function allowedEmailList() {
+    return ALLOWED_EMAILS.slice();
+  }
 
   function getClientId() {
     var id = window.ZIHUA_GOOGLE_CLIENT_ID;
@@ -15,7 +27,13 @@
 
   function isLoggedIn() {
     try {
-      return sessionStorage.getItem(SESSION_KEY) === "1";
+      if (sessionStorage.getItem(SESSION_KEY) !== "1") return false;
+      var email = getSessionEmail();
+      if (!email || !isAllowedEmail(email)) {
+        setSession(false);
+        return false;
+      }
+      return true;
     } catch (e) {
       return false;
     }
@@ -23,7 +41,7 @@
 
   function getSessionEmail() {
     try {
-      return sessionStorage.getItem(EMAIL_KEY) || "";
+      return normalizeEmail(sessionStorage.getItem(EMAIL_KEY) || "");
     } catch (e) {
       return "";
     }
@@ -32,8 +50,10 @@
   function setSession(on, email) {
     try {
       if (on) {
+        var okEmail = normalizeEmail(email);
+        if (!isAllowedEmail(okEmail)) return;
         sessionStorage.setItem(SESSION_KEY, "1");
-        if (email) sessionStorage.setItem(EMAIL_KEY, String(email));
+        sessionStorage.setItem(EMAIL_KEY, okEmail);
       } else {
         sessionStorage.removeItem(SESSION_KEY);
         sessionStorage.removeItem(EMAIL_KEY);
@@ -47,9 +67,17 @@
     setSession(false);
   }
 
-  function loginWithAllowedEmail() {
-    setSession(true, ALLOWED_EMAIL);
-    return { ok: true, email: ALLOWED_EMAIL };
+  /* 只喺尚未設定 Client ID 時作為臨時入口，避免鎖死管理員。Client ID 接好後唔會再呼叫。 */
+  function loginWithAllowedEmail(email) {
+    if (getClientId()) {
+      return { ok: false, error: "請用 Google 登入掣，唔再支援撳電郵即入。" };
+    }
+    var okEmail = normalizeEmail(email);
+    if (!isAllowedEmail(okEmail)) {
+      return { ok: false, error: "呢個 Google 帳戶唔獲授權做管理員。" };
+    }
+    setSession(true, okEmail);
+    return { ok: true, email: okEmail };
   }
 
   function b64urlDecode(str) {
@@ -87,9 +115,7 @@
     if (!payload) {
       return { ok: false, error: "Google 登入資料無效，請再試。" };
     }
-    var email = String(payload.email || "")
-      .trim()
-      .toLowerCase();
+    var email = normalizeEmail(payload.email);
     var verified = payload.email_verified === true || payload.email_verified === "true";
     if (!email || !verified) {
       return {
@@ -97,10 +123,10 @@
         error: "呢個 Google 帳戶電郵未驗證，唔可以登入修改。"
       };
     }
-    if (email !== ALLOWED_EMAIL) {
+    if (!isAllowedEmail(email)) {
       return {
         ok: false,
-        error: "只准 " + ALLOWED_EMAIL + " 登入修改庫存／加產品等。呢個帳戶唔獲授權。"
+        error: "呢個 Google 帳戶唔獲授權做管理員。只准 " + ALLOWED_EMAILS.join(" 或 ") + " 登入。"
       };
     }
     setSession(true, email);
@@ -153,6 +179,34 @@
     document.head.appendChild(s);
   }
 
+  function renderFallbackEmailButtons(slotEl, handlers) {
+    var onSuccess = handlers.onSuccess || function () {};
+    var onError = handlers.onError || function () {};
+    var note = document.createElement("p");
+    note.className = "login-google-fallback-note muted";
+    note.textContent = "真正 Google 登入尚未接上 Client ID。暫時可以用下面核准電郵入管理員；接好之後呢啲掣會自動消失。";
+    slotEl.appendChild(note);
+    ALLOWED_EMAILS.forEach(function (email) {
+      var emailBtn = document.createElement("button");
+      emailBtn.type = "button";
+      emailBtn.className = "email-auth-btn";
+      emailBtn.setAttribute("aria-label", "臨時用 " + email + " 登入");
+      emailBtn.innerHTML =
+        '<span class="email-auth-avatar" aria-hidden="true">G</span>' +
+        '<span class="email-auth-text">' +
+          '<strong class="email-auth-addr"></strong>' +
+          "<small>臨時入口 · 尚未接上 Google 登入</small>" +
+        "</span>";
+      emailBtn.querySelector(".email-auth-addr").textContent = email;
+      emailBtn.addEventListener("click", function () {
+        var result = loginWithAllowedEmail(email);
+        if (result.ok) onSuccess(result);
+        else onError(result.error || "登入失敗");
+      });
+      slotEl.appendChild(emailBtn);
+    });
+  }
+
   function renderGoogleButton(slotEl, handlers) {
     handlers = handlers || {};
     var onSuccess = handlers.onSuccess || function () {};
@@ -166,24 +220,10 @@
 
     slotEl.innerHTML = "";
 
-    /* 電郵認證：撳允許嘅 Gmail 即可入（唔使 Google Cloud Client ID） */
-    var emailBtn = document.createElement("button");
-    emailBtn.type = "button";
-    emailBtn.className = "email-auth-btn";
-    emailBtn.setAttribute("aria-label", "用 " + ALLOWED_EMAIL + " 電郵認證登入");
-    emailBtn.innerHTML =
-      '<span class="email-auth-avatar" aria-hidden="true">G</span>' +
-      '<span class="email-auth-text">' +
-        '<strong class="email-auth-addr">' + ALLOWED_EMAIL + '</strong>' +
-        '<small>撳呢個電郵認證登入</small>' +
-      '</span>';
-    emailBtn.addEventListener("click", function () {
-      var result = loginWithAllowedEmail();
-      if (result.ok) onSuccess(result);
-      else onError(result.error || "登入失敗");
-    });
-    slotEl.appendChild(emailBtn);
-    if (!clientId) return;
+    if (!clientId) {
+      renderFallbackEmailButtons(slotEl, handlers);
+      return;
+    }
 
     ensureGisScript(function (err) {
       if (err || !window.google || !window.google.accounts || !window.google.accounts.id) {
@@ -208,6 +248,7 @@
           });
           gisInitDone = true;
         }
+        slotEl.innerHTML = "";
         window.google.accounts.id.renderButton(slotEl, {
           theme: "outline",
           size: "large",
@@ -223,7 +264,9 @@
   }
 
   window.ZihuaAdminAuth = {
-    ALLOWED_EMAIL: ALLOWED_EMAIL,
+    ALLOWED_EMAILS: ALLOWED_EMAILS,
+    isAllowedEmail: isAllowedEmail,
+    allowedEmailList: allowedEmailList,
     getClientId: getClientId,
     isLoggedIn: isLoggedIn,
     getSessionEmail: getSessionEmail,

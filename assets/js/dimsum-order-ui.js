@@ -1652,7 +1652,7 @@
   var statsRange = "today";
 
   function renderStatsSummaryHtml() {
-    if (!canOperate()) return "";
+    if (!isAdmin()) return "";
     var L = window.BPE_OrderLedger;
     if (!L || !L.computeStats) return "";
     var stt = L.computeStats(statsRange);
@@ -1846,7 +1846,7 @@
         gifts +
         '<div class="btn-row order-detail-actions">' +
           '<button type="button" class="primary" id="btnPrintOrder" data-order-id="' + esc(order.id || "") + '">印單</button>' +
-          (canOperate() && !voided
+          (isAdmin() && !voided
             ? '<button type="button" class="btn-ghost order-void-btn" id="btnVoidOrder" data-order-id="' + esc(order.id || "") + '">作廢呢張單</button>'
             : "") +
           '<button type="button" class="btn-ghost" id="btnCloseOrderDetail2">關閉</button>' +
@@ -1882,7 +1882,7 @@
   }
 
   function handleVoidOrder(id) {
-    if (!canOperate()) return;
+    if (!isAdmin()) return;
     var order = findOrderById(id);
     if (!order) {
       alert("搵唔到呢張單");
@@ -2858,8 +2858,8 @@
   function renderOrderStatsPanel() {
     var root = $("orderStatsRoot");
     if (!root) return;
-    if (!canOperate()) {
-      root.innerHTML = '<p class="muted">請先職員登入後先可以睇單據統計。</p>';
+    if (!isAdmin()) {
+      root.innerHTML = '<p class="muted">單據統計只限管理員。</p>';
       return;
     }
     var L = window.BPE_OrderLedger;
@@ -2909,7 +2909,7 @@
       '<p class="muted order-detail-note">兩部機各自儲存本機單據，暫時未有雲端同步。</p>';
     root.querySelectorAll("[data-stats-range]").forEach(function (btn) {
       btn.addEventListener("click", function () {
-        if (!canOperate()) return;
+        if (!isAdmin()) return;
         statsRange = btn.getAttribute("data-stats-range") === "all" ? "all" : "today";
         renderOrderStatsPanel();
       });
@@ -2917,7 +2917,7 @@
     var exp = $("btnExportOrderStats2");
     if (exp) {
       exp.onclick = function () {
-        if (!canOperate()) return;
+        if (!isAdmin()) return;
         if (window.BPE_OrderLedger && window.BPE_OrderLedger.downloadStatsCsv) {
           window.BPE_OrderLedger.downloadStatsCsv(statsRange);
         }
@@ -2928,8 +2928,8 @@
   }
 
   function openOrderStats() {
-    if (!canOperate()) {
-      if (window.BPE_Shell && window.BPE_Shell.openLogin) window.BPE_Shell.openLogin();
+    if (!isAdmin()) {
+      if (!canOperate() && window.BPE_Shell && window.BPE_Shell.openLogin) window.BPE_Shell.openLogin();
       return;
     }
     var d = ensureStatsDrawer();
@@ -2957,18 +2957,18 @@
       }
       var rangeBtn = e.target.closest("[data-stats-range]");
       if (rangeBtn) {
-        if (!canOperate()) return;
+        if (!isAdmin()) return;
         statsRange = rangeBtn.getAttribute("data-stats-range") === "all" ? "all" : "today";
         render();
         return;
       }
       if (e.target.closest("#btnOpenOrderStats")) {
-        if (!canOperate()) return;
+        if (!isAdmin()) return;
         openOrderStats();
         return;
       }
       if (e.target.closest("#btnExportOrderStats") || e.target.closest("#btnExportOrderStats2")) {
-        if (!canOperate()) return;
+        if (!isAdmin()) return;
         if (window.BPE_OrderLedger && window.BPE_OrderLedger.downloadStatsCsv) {
           window.BPE_OrderLedger.downloadStatsCsv(statsRange);
         }

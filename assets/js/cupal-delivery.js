@@ -484,6 +484,8 @@
   }
 
   function exportCsv() {
+    var admin = window.ZihuaStaffAuth && window.ZihuaStaffAuth.isAdmin && window.ZihuaStaffAuth.isAdmin();
+    if (!admin) { alert("匯出宅配資料只限管理員。"); return; }
     try {
       var raw = localStorage.getItem(LS_ORDERS);
       var list = raw ? JSON.parse(raw) : [];
