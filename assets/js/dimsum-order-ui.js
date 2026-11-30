@@ -1172,6 +1172,90 @@
     return true;
   }
 
+  /** 日本叮叮「任選 3 盒 $100／$125」：產品行滿 3N 件自動套 N 套價（同 C75 單件自動套裝同理）。兩組唔混算。人手改單價嘅貨唔入套。手動已加嘅套裝只活喺 st.sets，唔會同產品行重複計。 */
+  var AUTO_ANY3_SECTION_IDS = { "dd-100": 1, "dd-125": 1 };
+
+  function itemHasPriceOverride(st, code) {
+    return !!(st && st.overrides && st.overrides[code] != null && st.overrides[code] !== "");
+  }
+
+  function autoAny3Bundle(sec) {
+    if (!sec || !AUTO_ANY3_SECTION_IDS[sec.id]) return null;
+    var bundles = sec.bundles || [];
+    var i, b;
+    for (i = 0; i < bundles.length; i++) {
+      b = bundles[i];
+      if (!b || b.useItemPrices || b.requirePicks) continue;
+      if (b.setPrice == null || b.setPrice === "") continue;
+      if (Math.floor(Number(b.setSize) || 0) < 2) continue;
+      return b;
+    }
+    return null;
+  }
+
+  function planAutoAny3(st, sec) {
+    var bundle = autoAny3Bundle(sec);
+    if (!bundle || !st) return null;
+    var size = Math.max(2, Math.floor(Number(bundle.setSize) || 0));
+    var setPrice = Number(bundle.setPrice);
+    if (!(size >= 2) || isNaN(setPrice)) return null;
+    var units = [];
+    (sec.items || []).forEach(function (it) {
+      if (!it || it.displayOnly || !it.code) return;
+      var q = itemQty(st, it.code);
+      if (q <= 0) return;
+      if (itemHasPriceOverride(st, it.code)) return;
+      var i;
+      for (i = 0; i < q; i++) units.push({ code: it.code, name: it.name || "" });
+    });
+    var empty = {
+      bundle: bundle,
+      packs: 0,
+      setPrice: setPrice,
+      setSize: size,
+      amount: 0,
+      packedByCode: {},
+      remByCode: {},
+      pickSets: []
+    };
+    var packs = Math.floor(units.length / size);
+    if (packs <= 0) return empty;
+    var packedCount = packs * size;
+    var packedUnits = units.slice(0, packedCount);
+    var remUnits = units.slice(packedCount);
+    var pickSets = [];
+    var p;
+    for (p = 0; p < packs; p++) {
+      pickSets.push(packedUnits.slice(p * size, (p + 1) * size).map(function (u) { return u.code; }));
+    }
+    function tally(list) {
+      var map = {};
+      (list || []).forEach(function (u) {
+        var c = normCode(u.code);
+        if (!c) return;
+        if (!map[c]) map[c] = { code: u.code, name: u.name, qty: 0 };
+        map[c].qty += 1;
+      });
+      return map;
+    }
+    return {
+      bundle: bundle,
+      packs: packs,
+      setPrice: setPrice,
+      setSize: size,
+      amount: round2(packs * setPrice),
+      packedByCode: tally(packedUnits),
+      remByCode: tally(remUnits),
+      pickSets: pickSets
+    };
+  }
+
+  function autoAny3PackedQty(plan, code) {
+    if (!plan || !plan.packedByCode) return 0;
+    var row = plan.packedByCode[normCode(code)];
+    return row ? Math.max(0, Math.floor(Number(row.qty) || 0)) : 0;
+  }
+
   function calcTotals(st) {
     var sheets = allSheets();
     var total = 0;
@@ -1198,6 +1282,7 @@
     sheets.forEach(function (sheet) {
       (sheet.sections || []).forEach(function (sec) {
         var hasBogo = (sec.bundles || []).some(function (b) { return b.useItemPrices; });
+        var autoPlan = planAutoAny3(st, sec);
         (sec.bundles || []).forEach(function (b) {
           var q = setQty(st, b.id);
           if (q <= 0) return;
@@ -1245,15 +1330,37 @@
           });
         });
 
+        if (autoPlan && autoPlan.packs > 0) {
+          var autoRawPicks = autoPlan.pickSets;
+          var autoPicksTxt = formatPicksForLine(autoRawPicks);
+          var autoPicksInfo = aggregatePicksDetailed(flattenPicks(autoRawPicks), sec);
+          var autoAmt = autoPlan.amount;
+          total += autoAmt;
+          lines.push({
+            kind: "set",
+            label: autoPlan.bundle.label + " × " + autoPlan.packs + (autoPicksTxt ? ("　" + autoPicksTxt) : ""),
+            amount: autoAmt,
+            isSet: true,
+            bundleId: autoPlan.bundle.id,
+            qty: autoPlan.packs,
+            name: autoPlan.bundle.label,
+            picks: autoPicksInfo,
+            autoAny3: true
+          });
+        }
+
         var bogoEntries = [];
         (sec.items || []).forEach(function (it) {
           if (it.displayOnly) return;
-          var q = itemQty(st, it.code);
-          if (q <= 0) return;
-          pieceCount += q;
+          var qAll = itemQty(st, it.code);
+          if (qAll <= 0) return;
+          pieceCount += qAll;
           var redeem = isRedeemCode(it.code) || sec.id === "rd-redeem";
-          if (redeem) redeemCount += q;
-          else nonRedeemCount += q;
+          if (redeem) redeemCount += qAll;
+          else nonRedeemCount += qAll;
+          var packed = autoAny3PackedQty(autoPlan, it.code);
+          var q = qAll - packed;
+          if (q <= 0) return;
           var p = unitPrice(it, st);
           var apply9 = !redeem && cupal9Applies(it, st, sheet, sec);
           if (p == null) {
@@ -2147,11 +2254,18 @@
       html += '<p class="pc-sec-note">芳香紅薇／淡花甜香／馥郁白木 set 每套送紫花油陶瓷杯墊</p>';
     }
 
+    var autoPlan = planAutoAny3(st, sec);
+
     (sec.bundles || []).forEach(function (b) {
       if (searchQ && !recordMatches({ label: b.label, id: b.id, code: b.code, xCode: b.xCode, wfCode: b.wfCode, barcode: b.barcode })) return;
       var q = setQty(st, b.id);
       var priceLabel = b.useItemPrices ? "按單品／買3送1" : ("$" + money(b.setPrice) + "／套");
       var picksLine = isPickAnyBundle(b, sec) ? picksSummaryHtml(st, b.id, q) : "";
+      var autoNote = "";
+      if (autoPlan && autoPlan.packs > 0 && autoPlan.bundle && autoPlan.bundle.id === b.id) {
+        autoNote = '<div class="pc-autoset-row">已自動計入 ' + autoPlan.packs +
+          " 套 $" + money(autoPlan.amount) + "（由下面產品行）</div>";
+      }
       var codeTxt = bundleCode(b);
       html +=
         '<div class="pc-card" data-find-code="' + esc(b.code || b.id || "") + '">' +
@@ -2161,6 +2275,7 @@
             '<div class="pc-meta"><span title="X＝入機代號">入機代號 <code>' + esc(codeTxt) + "</code></span> · " + esc(priceLabel) +
               (isRequirePicksBundle(b) ? " · ＊結算前必須入實際貨號" : "") + "</div>" +
             picksLine +
+            autoNote +
           "</div>" +
           qtyCtrl("set", b.id, q) +
         "</div>";
@@ -2187,6 +2302,17 @@
         c75CardCls = " pc-card-has-nudge";
         c75Hint = '<p class="pc-c75-nudge">' + esc(C75_NUDGE_TEXT) + "</p>";
       }
+      var autoPacked = autoAny3PackedQty(autoPlan, it.code);
+      var autoExtra = "";
+      if (autoPacked > 0 && autoPlan && autoPlan.bundle) {
+        var autoRem = q - autoPacked;
+        autoExtra = ' · <span class="pc-autoset-note">已套 ' + autoPacked + " 盒入" + esc(autoPlan.bundle.label) + "</span>";
+        if (autoRem > 0 && p != null) {
+          autoExtra += '<span class="pc-autoset-note">（餘 ' + autoRem + " 盒 $" + money(autoRem * p) + "）</span>";
+        } else if (autoRem <= 0 && autoPlan.packs === 1 && autoPacked === autoPlan.setSize) {
+          autoExtra += '<span class="pc-autoset-note"> $' + money(autoPlan.amount) + "</span>";
+        }
+      }
       html +=
         '<div class="pc-card' + c75CardCls + '" data-find-code="' + esc(it.code || "") + '">' +
           '<div class="pc-thumb" aria-hidden="true">🧴</div>' +
@@ -2194,6 +2320,7 @@
             "<strong>" + esc(it.name) + "</strong>" +
             '<div class="pc-meta"><span class="pc-xcode" title="X＝入機代號">入機代號 <code>' + esc(entryCode(it)) + '</code></span> · <span class="pc-price">' + esc(priceTxt) + '</span> ' + orig +
               c75PriceExtra +
+              autoExtra +
               (stockBadge ? (" · " + stockBadge) : "") + '</div>' +
           "</div>" +
           qtyCtrl("item", it.code, q) +
@@ -2275,6 +2402,7 @@
     var unit = (kind === "set" || kind === "set-note") ? "套" : "件";
     var canCancel = kind === "item" || kind === "set" || kind === "set-note";
     if (kind === "gift" || kind === "discount") canCancel = false;
+    if (L && L.autoAny3) canCancel = false; /* 自動套裝由產品行加減，避免誤改人手套裝 */
     var cancelKind = kind === "set-note" ? "set" : kind;
     var cancelId = "";
     if (kind === "item") cancelId = (L && L.code) || code || "";
@@ -3311,6 +3439,9 @@
       return pricing(st || loadState(), calcLike);
     },
     cupalQualifyingSubtotal: cupalQualifyingSubtotal,
-    priceC75Singles: priceC75Singles
+    priceC75Singles: priceC75Singles,
+    planAutoAny3: planAutoAny3,
+    calcTotals: calcTotals,
+    buildStockDemand: buildStockDemand
   };
 })();

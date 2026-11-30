@@ -4,7 +4,7 @@
 
 ## 預覽
 
-GitHub Pages：<https://lingling3899.github.io/zihua-bpe/?v=20261130d>
+GitHub Pages：<https://lingling3899.github.io/zihua-bpe/?v=20261130e>
 
 本機：
 
