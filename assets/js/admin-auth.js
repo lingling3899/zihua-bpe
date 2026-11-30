@@ -67,6 +67,17 @@
     setSession(false);
   }
 
+  function publicLabel() {
+    return "管理員";
+  }
+
+  function displayName(s) {
+    var t = String(s == null ? "" : s).trim();
+    if (t && isAllowedEmail(t)) return publicLabel();
+    return t;
+  }
+
+
   /* 只喺尚未設定 Client ID 時作為臨時入口，避免鎖死管理員。Client ID 接好後唔會再呼叫。 */
   function loginWithAllowedEmail(email) {
     if (getClientId()) {
@@ -126,7 +137,7 @@
     if (!isAllowedEmail(email)) {
       return {
         ok: false,
-        error: "呢個 Google 帳戶唔獲授權做管理員。只准 " + ALLOWED_EMAILS.join(" 或 ") + " 登入。"
+        error: "呢個 Google 帳戶唔獲授權做管理員。"
       };
     }
     setSession(true, email);
@@ -184,20 +195,21 @@
     var onError = handlers.onError || function () {};
     var note = document.createElement("p");
     note.className = "login-google-fallback-note muted";
-    note.textContent = "真正 Google 登入尚未接上 Client ID。暫時可以用下面核准電郵入管理員；接好之後呢啲掣會自動消失。";
+    note.textContent = "真正 Google 登入尚未接上 Client ID。暫時可以用下面管理員入口；接好之後呢啲掣會自動消失。";
     slotEl.appendChild(note);
-    ALLOWED_EMAILS.forEach(function (email) {
+    ALLOWED_EMAILS.forEach(function (email, i) {
+      var label = "管理員 " + (i + 1);
       var emailBtn = document.createElement("button");
       emailBtn.type = "button";
       emailBtn.className = "email-auth-btn";
-      emailBtn.setAttribute("aria-label", "臨時用 " + email + " 登入");
+      emailBtn.setAttribute("aria-label", label);
       emailBtn.innerHTML =
         '<span class="email-auth-avatar" aria-hidden="true">G</span>' +
         '<span class="email-auth-text">' +
           '<strong class="email-auth-addr"></strong>' +
           "<small>臨時入口 · 尚未接上 Google 登入</small>" +
         "</span>";
-      emailBtn.querySelector(".email-auth-addr").textContent = email;
+      emailBtn.querySelector(".email-auth-addr").textContent = label;
       emailBtn.addEventListener("click", function () {
         var result = loginWithAllowedEmail(email);
         if (result.ok) onSuccess(result);
@@ -270,6 +282,8 @@
     getClientId: getClientId,
     isLoggedIn: isLoggedIn,
     getSessionEmail: getSessionEmail,
+    publicLabel: publicLabel,
+    displayName: displayName,
     setSession: setSession,
     logout: logout,
     login: login,

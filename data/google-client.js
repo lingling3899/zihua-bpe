@@ -5,11 +5,8 @@
  *   https://lingling3899.github.io
  * （本機測試可另加 http://localhost:8766）
  *
- * 核准管理員電郵（喺 admin-auth.js 核對，唔分大小寫）：
- *   cherry3899@gmail.com
- *   lingling3899@gmail.com
- *
- * 將 Client ID 填入下面字串。留空時會暫時顯示核准電郵入口，以免鎖死管理員；
+ * 核准管理員電郵清單喺 admin-auth.js 核對（唔分大小寫）。
+ * 將 Client ID 填入下面字串。留空時會暫時顯示管理員 1／管理員 2 入口，以免鎖死管理員；
  * 填好並部署後，會改為真正 Google 登入掣，臨時入口會自動消失。
  */
 window.ZIHUA_GOOGLE_CLIENT_ID = "";

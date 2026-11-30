@@ -348,8 +348,11 @@
   function operatorLabel() {
     var s = getStaff();
     if (s) return s.label;
-    if (isGoogleAdmin() && window.ZihuaAdminAuth && window.ZihuaAdminAuth.getSessionEmail) {
-      return window.ZihuaAdminAuth.getSessionEmail() || "管理員";
+    if (isGoogleAdmin()) {
+      if (window.ZihuaAdminAuth && window.ZihuaAdminAuth.publicLabel) {
+        return window.ZihuaAdminAuth.publicLabel();
+      }
+      return "管理員";
     }
     return "";
   }

@@ -550,7 +550,10 @@
       if (stf) handler = stf.label || stf.id || "";
     }
     if (!handler && window.ZihuaAdminAuth && window.ZihuaAdminAuth.isLoggedIn && window.ZihuaAdminAuth.isLoggedIn()) {
-      handler = (window.ZihuaAdminAuth.getSessionEmail && window.ZihuaAdminAuth.getSessionEmail()) || "管理員";
+      handler = (window.ZihuaAdminAuth && window.ZihuaAdminAuth.publicLabel && window.ZihuaAdminAuth.publicLabel()) || "管理員";
+    }
+    if (window.ZihuaAdminAuth && window.ZihuaAdminAuth.displayName) {
+      handler = window.ZihuaAdminAuth.displayName(handler) || handler;
     }
     return handler || "職員";
   }
@@ -728,14 +731,18 @@
         o.orderNo || o.id || "",
         formatHkTime(o.t),
         o.pos != null ? o.pos : "",
-        o.handler || o.staffLabel || "",
+        (window.ZihuaAdminAuth && window.ZihuaAdminAuth.displayName
+          ? window.ZihuaAdminAuth.displayName(o.handler || o.staffLabel || "")
+          : (o.handler || o.staffLabel || "")),
         orderPayText(o),
         o.count != null ? o.count : "",
         o.subtotal != null ? o.subtotal : "",
         o.payable != null ? o.payable : "",
         o.voided ? "已作廢" : "有效",
         o.voided ? formatHkTime(o.voidedAt) : "",
-        o.voided ? (o.voidedBy || "") : ""
+        o.voided ? ((window.ZihuaAdminAuth && window.ZihuaAdminAuth.displayName
+          ? window.ZihuaAdminAuth.displayName(o.voidedBy || "")
+          : (o.voidedBy || ""))) : ""
       ].map(csvCell).join(","));
     });
     lines.push("");

@@ -28,6 +28,12 @@
       .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
       .replace(/"/g, "&quot;");
   }
+  function displayHandler(s) {
+    if (window.ZihuaAdminAuth && window.ZihuaAdminAuth.displayName) {
+      return window.ZihuaAdminAuth.displayName(s);
+    }
+    return s == null ? "" : String(s);
+  }
   function money(n) {
     if (n == null || n === "" || isNaN(n)) return "—";
     var x = Math.round(Number(n) * 100) / 100;
@@ -1712,7 +1718,7 @@
             "</span>" +
             '<span class="pc-order-row-sub muted">' + esc(when) +
               (o.pos ? (" · POS" + esc(String(o.pos))) : "") +
-              (o.handler || o.staffLabel ? (" · " + esc(o.handler || o.staffLabel)) : "") +
+              (o.handler || o.staffLabel ? (" · " + esc(displayHandler(o.handler || o.staffLabel))) : "") +
               (voided ? " · 已作廢" : " · 撳入去睇詳情／印單") +
             "</span>" +
           "</button>" +
@@ -1815,7 +1821,7 @@
     var voidBlock = voided
       ? ('<p class="order-void-banner" role="status">已作廢' +
           (order.voidedAt ? (" · " + esc(formatHkTime(order.voidedAt)) + "（香港）") : "") +
-          (order.voidedBy ? (" · 由 " + esc(order.voidedBy) + " 作廢") : "") +
+          (order.voidedBy ? (" · 由 " + esc(displayHandler(order.voidedBy)) + " 作廢") : "") +
         "</p>")
       : "";
     return (
@@ -1826,7 +1832,7 @@
         "</p>" +
         '<p class="order-detail-meta"><strong>時間</strong>：' + esc(formatHkTime(order.t)) + "（香港）</p>" +
         '<p class="order-detail-meta"><strong>POS</strong>：' + esc(String(order.pos != null ? order.pos : "—")) + "</p>" +
-        '<p class="order-detail-meta"><strong>經手人</strong>：' + esc(order.handler || order.staffLabel || "—") + "</p>" +
+        '<p class="order-detail-meta"><strong>經手人</strong>：' + esc(displayHandler(order.handler || order.staffLabel) || "—") + "</p>" +
         '<p class="order-detail-pay"><strong>付款方式</strong>：' + esc(orderPayText(order) || "—") + "</p>" +
         '<h4 class="order-detail-h">產品</h4>' +
         orderLinesHtml(order) +
@@ -1984,9 +1990,9 @@
         "<div><strong>單號：</strong>" + esc(order.orderNo || order.id || "—") + "</div>" +
         "<div><strong>時間：</strong>" + esc(formatHkTime(order.t)) + "（香港）</div>" +
         "<div><strong>POS：</strong>" + esc(String(order.pos != null ? order.pos : "—")) + "</div>" +
-        "<div><strong>經手人：</strong>" + esc(order.handler || order.staffLabel || "—") + "</div>" +
+        "<div><strong>經手人：</strong>" + esc(displayHandler(order.handler || order.staffLabel) || "—") + "</div>" +
         "<div><strong>付款方式：</strong>" + esc(orderPayText(order) || "—") + "</div>" +
-        (voided ? ("<div><strong>作廢：</strong>" + esc(formatHkTime(order.voidedAt)) + (order.voidedBy ? (" · " + esc(order.voidedBy)) : "") + "</div>") : "") +
+        (voided ? ("<div><strong>作廢：</strong>" + esc(formatHkTime(order.voidedAt)) + (order.voidedBy ? (" · " + esc(displayHandler(order.voidedBy))) : "") + "</div>") : "") +
       "</div>" +
       "<p class='noprint'><button onclick='window.print()'>列印</button> " +
       "<button onclick='window.close()'>關閉</button></p>" +
@@ -2747,7 +2753,7 @@
       }
     }
     if (!handler && window.ZihuaAdminAuth && window.ZihuaAdminAuth.isLoggedIn && window.ZihuaAdminAuth.isLoggedIn()) {
-      handler = (window.ZihuaAdminAuth.getSessionEmail && window.ZihuaAdminAuth.getSessionEmail()) || "管理員";
+      handler = (window.ZihuaAdminAuth && window.ZihuaAdminAuth.publicLabel && window.ZihuaAdminAuth.publicLabel()) || "管理員";
     }
     var payParts = resolvedSplits(st, pr.payable);
     var order = {

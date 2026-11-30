@@ -24,7 +24,7 @@ python3 -m http.server 8766
 
 ## 職員登入
 
-用 **Google 帳戶**認證；只准 `cherry3899@gmail.com`（已驗證電郵）登入後修改庫存／加產品／禮遇等。
+用獲授權嘅 **Google 帳戶**登入後，先可以修改庫存／加產品／禮遇等。其他 Google 帳戶會被拒絕。核准電郵清單只留喺程式裡核對，唔會寫喺登入畫面。
 
 Client ID 放喺 `data/google-client.js`（`window.ZIHUA_GOOGLE_CLIENT_ID`）。授權 JavaScript 來源：`https://lingling3899.github.io`。未填 Client ID 時登入掣會提示尚未設定。
 
