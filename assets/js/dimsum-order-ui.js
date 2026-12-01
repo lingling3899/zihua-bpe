@@ -255,6 +255,29 @@
     return String(c == null ? "" : c).trim().toUpperCase();
   }
 
+  var PRODUCT_IMG_VER = "20261130f";
+
+  function productImageSrc(code) {
+    var map = window.BPE_PRODUCT_IMAGES && window.BPE_PRODUCT_IMAGES.map;
+    if (!map) return "";
+    var c = normCode(code);
+    return map[c] || "";
+  }
+
+  function productThumbHtml(code, name, fallbackEmoji) {
+    var src = productImageSrc(code);
+    if (src) {
+      var alt = name || code || "產品相片";
+      return (
+        '<div class="pc-thumb pc-thumb-photo">' +
+          '<img src="' + esc(src) + "?v=" + PRODUCT_IMG_VER + '" alt="' + esc(alt) +
+            '" width="72" height="72" loading="lazy" decoding="async">' +
+        "</div>"
+      );
+    }
+    return '<div class="pc-thumb" aria-hidden="true">' + (fallbackEmoji || "🧴") + "</div>";
+  }
+
   function round2(n) {
     return Math.round((Number(n) || 0) * 100) / 100;
   }
@@ -2269,7 +2292,7 @@
       var codeTxt = bundleCode(b);
       html +=
         '<div class="pc-card" data-find-code="' + esc(b.code || b.id || "") + '">' +
-          '<div class="pc-thumb" aria-hidden="true">📦</div>' +
+          productThumbHtml(b.code || b.id, b.label, "📦") +
           '<div class="pc-card-body">' +
             "<strong>" + esc(b.label) + "</strong>" +
             '<div class="pc-meta"><span title="X＝入機代號">入機代號 <code>' + esc(codeTxt) + "</code></span> · " + esc(priceLabel) +
@@ -2315,7 +2338,7 @@
       }
       html +=
         '<div class="pc-card' + c75CardCls + '" data-find-code="' + esc(it.code || "") + '">' +
-          '<div class="pc-thumb" aria-hidden="true">🧴</div>' +
+          productThumbHtml(it.code, it.name, "🧴") +
           '<div class="pc-card-body">' +
             "<strong>" + esc(it.name) + "</strong>" +
             '<div class="pc-meta"><span class="pc-xcode" title="X＝入機代號">入機代號 <code>' + esc(entryCode(it)) + '</code></span> · <span class="pc-price">' + esc(priceTxt) + '</span> ' + orig +
@@ -2486,8 +2509,13 @@
               '" data-clear-id="' + esc(info.cancelId) + '">取消</button>' +
           "</div>";
       }
+      var thumb = info.code && productImageSrc(info.code)
+        ? productThumbHtml(info.code, info.name, "")
+        : "";
       return (
         '<div class="' + cls + '">' +
+          '<div class="pc-float-cart-top">' +
+          thumb +
           '<div class="pc-float-cart-main">' +
             '<div class="pc-float-cart-code">入機貨號 <code>' + esc(info.code || "—") + "</code>" + badge + "</div>" +
             '<div class="pc-float-cart-name">' + esc(info.name) + "</div>" +
@@ -2497,6 +2525,7 @@
               '<span>' + esc(String(info.qty)) + " " + esc(info.unit) + "</span>" +
               '<span class="pc-float-cart-amt">' + esc(amtTxt) + "</span>" +
             "</div>" +
+          "</div>" +
           "</div>" +
           actions +
         "</div>"
