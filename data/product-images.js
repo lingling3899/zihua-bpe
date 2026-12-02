@@ -3,7 +3,7 @@
  *  正準貨號不變。version 同 Pages cache tag 一齊更新。
  */
 window.BPE_PRODUCT_IMAGES = {
-  version: "20261130f",
+  version: "20261202a",
   map: {
     /* 古寶客服 cupal-cs（C0013／C0014 係同款盒、點心紙限購批次碼） */
     C0013: "assets/img/products/ZA081.jpg",

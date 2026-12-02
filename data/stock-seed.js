@@ -1,6 +1,6 @@
 /* 2026 工展會 總預貨量 — HKBPE seed；散裝 CO98/CO99/ZE01 用獨立大數表 */
 window.BPE_STOCK_SEED = {
-  version: "20261128d",
+  version: "20261202a",
   asOf: "2026-11-26",
   source: "HKBPE 2026 Stock Forecast 最終表（20261210 1st delivery）",
   firstDropDate: "2026-12-10",
@@ -15,8 +15,9 @@ window.BPE_STOCK_SEED = {
     "ZHMA02 WeArmask LV3 成人獨立包裝（白）：總預只計工展會 160 件（第一次送貨 120；生產批次 2025.12 46pcs／2026.10 680pcs 另計）。",
     "2026-11-21 黃格貨號：ZA141→ZA186、ZA124→ZA120A；VTM04／ZA188、CMPL／CMPLA、ZA177／ZA177B、CU51／CU51A 雙碼（入機代號顯示雙碼，舊碼留別名）。",
     "市場遊戲／會員入會／工展會贊助標明「分開PACK」嘅重疊 SKU（ZA169、ZA160、ZA165、CO12、CO10、ZA177、CMPS、CO99、CUPAL-G011、CUPAL-B051、ZE10S1 等）唔加落主貨總預；只將表上獨有貨號寫入庫存。CPW019A 第一次送貨 20 高過總預 12，補貨上限跟總預。",
-    "2026-11-26 最終表相對 20261123a 嘅改動：CUPAL-G024 補第一次送貨 24；年曆卡表列貨號改為 CUPAL-B083V2／CUPAL-B087V1（canonical 碼不變，舊碼留別名）；日本叮叮年曆卡 2027 已有貨號 CPW021-B027/V1，正式入庫；主貨 CO10 品名改為獅子油 35ml（分開PACK 重疊列仍寫 45ml，唔覆蓋主貨名）。",
+    "2026-11-26 最終表相對 20261123a 嘅改動：CUPAL-G024 補第一次送貨 24；年曆卡表列貨號改為 CUPAL-B083V2／CUPAL-B087V1（canonical 碼不變，舊碼留別名）；日本叮叮年曆卡 2027 已有貨號 CPW021-B027/V1，正式入庫；主貨 CO10 品名改為獅子油 35ml。2026-12-02 確認以 35ml 為準（新紙本兩列仍寫 45ml，唔跟紙本；抽獎列同樣 35ml）。",
     "宅配 F0001–F0003／F0006 呢份表未填數量，唔發明。",
+    "2026-12-02 對齊新 4 張日常補貨表（只改已確認品名，唔改其餘總預／firstDrop）：CPW019A 寫 rTG 精純魚油；CO10 主貨同抽獎列以 35ml 為準；ZA186／ZA186S1 標明 Phyric 舊裝（與 UC II 同一隻，正準碼不變）；CUPAL-B085 即宅配不織布袋，品名維持古寶肌肉關節環保袋；CU30C 補「牛」字。新表已刪嘅魚油試食裝 CPW019AS1 移出庫存種子（點心紙／價目／打單無用此碼）；其餘貨總預不變。",
   ],
   aliases: {
     Z1A: "Z0001A",
@@ -73,7 +74,7 @@ window.BPE_STOCK_SEED = {
     /* —— 其他（袋／杯） —— */
     { code: "CUPAL-B051", wfCode: "CUPAL-B051", xCode: "CUPAL-B051", name: "紫花油不織布環保袋（直款）紫色 2019版", category: "其他", qty: 2500, firstDrop: 120, unit: "件" },
     { code: "CUPAL-B054", wfCode: "CUPAL-B054", xCode: "CUPAL-B054", name: "紫花油工展膠袋（2019）2色－花香（白袋）", category: "其他", qty: 300, firstDrop: 200, unit: "件" },
-    { code: "CUPAL-B085", wfCode: "CUPAL-B085", xCode: "CUPAL-B085", name: "古寶肌肉關節環保袋", category: "其他", qty: 842, firstDrop: 100, unit: "件" },
+    { code: "CUPAL-B085", wfCode: "CUPAL-B085", xCode: "CUPAL-B085", name: "古寶肌肉關節環保袋", category: "其他", qty: 842, firstDrop: 100, unit: "件", note: "亦即新補貨表「古寶宅配不織布袋」，同一款" },
     { code: "CUPAL-B059", wfCode: "CUPAL-B059", xCode: "CUPAL-B059", name: "紫花油不織布覆膜環保袋 2020年版（表註 TBC）", category: "其他", qty: 2500, firstDrop: 500, unit: "件" },
 
     /* —— 禮品 —— */
@@ -121,7 +122,7 @@ window.BPE_STOCK_SEED = {
     { code: "VTM04", wfCode: "VTM04", xCode: "VTM04/ZA188", name: "古寶液體鈣軟膠囊 100粒", category: "保健品", qty: 12, firstDrop: 6, unit: "件" },
     { code: "ZA002", name: "古寶南極磷蝦油丸 30粒", category: "保健品", qty: 12, firstDrop: 6, unit: "件" },
     { code: "CPW007", name: "古寶卵磷脂 100粒", category: "保健品", qty: 12, firstDrop: 6, unit: "件" },
-    { code: "CPW019A", name: "古寶 RTG 精純魚油 100'S", category: "保健品", qty: 12, firstDrop: 20, unit: "件", note: "表上第一次送貨 20 件，高過總預 12；補貨上限跟總預 12，唔改總預" },
+    { code: "CPW019A", name: "古寶 rTG 精純魚油 100'S", category: "保健品", qty: 12, firstDrop: 20, unit: "件", note: "表上第一次送貨 20 件，高過總預 12；補貨上限跟總預 12，唔改總預" },
     { code: "CPW020B", name: "古寶三合一關節靈 90粒（新裝）", category: "保健品", qty: 60, firstDrop: 40, unit: "件" },
     { code: "ZA119A", name: "古寶強腱肌活靈 60粒", category: "保健品", qty: 60, firstDrop: 30, unit: "件" },
     { code: "ZA172", name: "Cupal Fortigel 關絡健", category: "保健品", qty: 80, firstDrop: 36, unit: "件" },
@@ -132,7 +133,7 @@ window.BPE_STOCK_SEED = {
     { code: "ZA094", name: "古寶濕敏淨益生菌 28包", category: "保健品", qty: 60, firstDrop: 6, unit: "件" },
     { code: "ZA100A", wfCode: "ZA100A", xCode: "ZA100A", name: "古寶宿立清益生菌（新裝）丸裝", category: "保健品", qty: 144, firstDrop: 36, unit: "盒", note: "有效期 20270421" },
     { code: "ZA166", name: "古寶兒童魚油－香橙味咀嚼軟膠囊 60S", category: "保健品", qty: 32, firstDrop: 12, unit: "件" },
-    { code: "CU30C", name: "古寶哥路初乳片 120粒（加鈣）", category: "保健品", qty: 12, firstDrop: 6, unit: "件" },
+    { code: "CU30C", name: "古寶哥路牛初乳片 120粒（加鈣）", category: "保健品", qty: 12, firstDrop: 6, unit: "件" },
     { code: "CPW005", name: "古寶開奶茶 10克×24", category: "保健品", qty: 12, firstDrop: 3, unit: "件" },
     { code: "CPW006", name: "古寶七星茶 10克×24", category: "保健品", qty: 12, firstDrop: 3, unit: "件" },
     { code: "CPW004", name: "古寶威格爾 60粒", category: "保健品", qty: 12, firstDrop: 12, unit: "件" },
@@ -152,20 +153,19 @@ window.BPE_STOCK_SEED = {
     { code: "ZA177", wfCode: "ZA177", xCode: "ZA177/ZA177B", name: "古寶肌肉按摩膏 50G", category: "外用關節", qty: 360, firstDrop: 60, unit: "件" },
     { code: "ZA164", name: "金御一條根急速消痛滲透霜 100克", category: "外用關節", qty: 192, firstDrop: 96, unit: "件" },
     { code: "ZA120A", wfCode: "ZA120A", xCode: "ZA120A", name: "古寶釋痛肌腱噴霧 80毫升", category: "外用關節", qty: 60, firstDrop: 20, unit: "件" },
-    { code: "ZA186", wfCode: "ZA186", xCode: "ZA186", name: "古寶 UC II 關節修復靈 60粒", category: "外用關節", qty: 56, firstDrop: 26, unit: "件" },
+    { code: "ZA186", wfCode: "ZA186", xCode: "ZA186", name: "Phyric 補關節（UC II）60粒", category: "外用關節", qty: 56, firstDrop: 26, unit: "件", note: "工展會暫時落 Phyric 舊裝，與 ZA186 UC II 同一隻；正準碼 ZA186，別名 ZA141" },
 
     /* —— 試用裝 —— */
     { code: "CPW015S1", wfCode: "CPW015S1", xCode: "CPW015S1", name: "古寶冠軍藍莓 6粒試食裝", category: "試用裝", qty: 120, firstDrop: 20, unit: "件" },
     { code: "CPW014S1", wfCode: "CPW014S1", xCode: "CPW014S1", name: "古寶蟲草皇 6粒試食裝", category: "試用裝", qty: 120, firstDrop: 20, unit: "件" },
     { code: "CP52S1", wfCode: "CP52S1", xCode: "CP52S1", name: "古寶靈芝皇 6粒試食裝", category: "試用裝", qty: 120, firstDrop: 20, unit: "件" },
-    { code: "CPW019AS1", wfCode: "CPW019AS1", xCode: "CPW019AS1", name: "古寶 rTG 精純魚油 6粒試食裝", category: "試用裝", qty: 120, firstDrop: 20, unit: "件" },
     { code: "CPW016S1", wfCode: "CPW016S1", xCode: "CPW016S1", name: "古寶活腦素 6粒試食裝", category: "試用裝", qty: 120, firstDrop: 20, unit: "件" },
     { code: "CPW010S1", wfCode: "CPW010S1", xCode: "CPW010S1", name: "古寶蜂膠素 6粒試食裝", category: "試用裝", qty: 120, firstDrop: 20, unit: "件" },
     { code: "CPW011S1", wfCode: "CPW011S1", xCode: "CPW011S1", name: "古寶樂肝健 6粒試食裝", category: "試用裝", qty: 120, firstDrop: 20, unit: "件" },
     { code: "CPW026S1", wfCode: "CPW026S1", xCode: "CPW026S1", name: "古寶免疫球蛋白片 6粒試食裝", category: "試用裝", qty: 120, firstDrop: 20, unit: "件" },
     { code: "CPW003S1", wfCode: "CPW003S1", xCode: "CPW003S1", name: "古寶通脈紅麴 6粒試食裝", category: "試用裝", qty: 120, firstDrop: 20, unit: "件" },
     { code: "ZA188S1", wfCode: "ZA188S1", xCode: "ZA188S1", name: "古寶液體鈣軟膠囊 3粒試食裝", category: "試用裝", qty: 120, firstDrop: 60, unit: "件" },
-    { code: "ZA186S1", wfCode: "ZA186S1", xCode: "ZA186S1", name: "古寶 UC II 關節修復 3粒試食裝", category: "試用裝", qty: 120, firstDrop: 60, unit: "件" },
+    { code: "ZA186S1", wfCode: "ZA186S1", xCode: "ZA186S1", name: "Phyric／UC II 關節修復 3粒試食裝", category: "試用裝", qty: 120, firstDrop: 60, unit: "件" },
     { code: "ZE10S1", wfCode: "ZE10S1", xCode: "ZE10S1", name: "紫花油蚊水 10ML（試用裝）", category: "試用裝", qty: 60, firstDrop: 60, unit: "件" },
     { code: "CPX021IS1", wfCode: "CPX021IS1", xCode: "CPX021IS1", name: "日本叮叮薄荷水 1毫升 × 1包（試用裝）", category: "試用裝", qty: 120, firstDrop: 120, unit: "件" },
     { code: "CPX021LS1", wfCode: "CPX021LS1", xCode: "CPX021LS1", name: "日本叮叮全效驅蚊防蟲貼 2片裝（試用裝）", category: "試用裝", qty: 120, firstDrop: 120, unit: "件" },

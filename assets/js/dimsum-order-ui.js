@@ -255,7 +255,7 @@
     return String(c == null ? "" : c).trim().toUpperCase();
   }
 
-  var PRODUCT_IMG_VER = "20261130f";
+  var PRODUCT_IMG_VER = "20261202a";
 
   function productImageSrc(code) {
     var map = window.BPE_PRODUCT_IMAGES && window.BPE_PRODUCT_IMAGES.map;

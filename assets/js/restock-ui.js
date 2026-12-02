@@ -134,6 +134,11 @@
     return Math.floor(p) * Math.floor(c);
   }
 
+  /* 抽獎／入會重疊主貨要用獨立列鍵，避免同分 WF Code 互相覆蓋或叠入主貨庫存 */
+  function rowKey(it) {
+    return String((it && (it.rowId || it.wfCode)) || "");
+  }
+
   function ensureDrawer() {
     var el = $("restockDrawer");
     if (el) return el;
@@ -186,7 +191,7 @@
       return '"' + t + '"';
     }
     (seed().items || []).forEach(function (it) {
-      var code = it.wfCode;
+      var code = rowKey(it);
       var q = draft.qty[code];
       var c = draft.cartons[code];
       var note = draft.notes[code] || "";
@@ -237,7 +242,7 @@
           esc(lastCat) +
           "</strong></td></tr>";
       }
-      var code = it.wfCode;
+      var code = rowKey(it);
       var q = draft.qty[code];
       var c = draft.cartons[code];
       var note = draft.notes[code] || "";
@@ -308,11 +313,12 @@
     var fails = [];
     var hasCartons = false;
     (seed().items || []).forEach(function (it) {
-      var ctn = draft.cartons[it.wfCode];
+      var ctn = draft.cartons[rowKey(it)];
       if (ctn != null && Number(ctn) > 0) hasCartons = true;
     });
     (seed().items || []).forEach(function (it) {
-      var q = draft.qty[it.wfCode];
+      if (it.skipStock) return;
+      var q = draft.qty[rowKey(it)];
       if (q == null || q <= 0) return;
       // prefer app code for stock; fallback wf
       var stockCode = it.appCode || it.wfCode;
@@ -352,10 +358,11 @@
     var draft = readFormIntoDraft();
     var n = 0;
     (seed().items || []).forEach(function (it) {
-      var c = draft.cartons[it.wfCode];
+      var key = rowKey(it);
+      var c = draft.cartons[key];
       var pcs = computedPieces(it.packSize, c);
       if (pcs != null) {
-        draft.qty[it.wfCode] = pcs;
+        draft.qty[key] = pcs;
         n++;
       }
     });
@@ -443,9 +450,10 @@
         : "") +
       '<div class="restock-ref muted">' +
         '紙本參考：' +
-        '<a href="assets/img/restock/restock-p1.jpg?v=20261105f" target="_blank" rel="noopener">P1</a> · ' +
-        '<a href="assets/img/restock/restock-p2.jpg?v=20261105f" target="_blank" rel="noopener">P2</a> · ' +
-        '<a href="assets/img/restock/restock-p3.jpg?v=20261105f" target="_blank" rel="noopener">P3</a>' +
+        '<a href="assets/img/restock/restock-p1.jpg?v=20261202a" target="_blank" rel="noopener">P1</a> · ' +
+        '<a href="assets/img/restock/restock-p2.jpg?v=20261202a" target="_blank" rel="noopener">P2</a> · ' +
+        '<a href="assets/img/restock/restock-p3.jpg?v=20261202a" target="_blank" rel="noopener">P3</a> · ' +
+        '<a href="assets/img/restock/restock-p4.jpg?v=20261202a" target="_blank" rel="noopener">P4</a>' +
       "</div>" +
       '<div class="stock-table-wrap restock-table-wrap">' +
         '<table class="stock-table restock-table">' +
@@ -465,7 +473,7 @@
             esc(lastCat) +
             "</strong></td></tr>";
         }
-        var code = it.wfCode;
+        var code = rowKey(it);
         var q = draft.qty[code];
         var c = draft.cartons[code];
         var note = draft.notes[code] || "";
@@ -474,9 +482,12 @@
         html +=
           '<tr class="restock-row" data-code="' + esc(code) + '">' +
             '<td class="num">' + esc(String(it.no)) + "</td>" +
-            '<td><span class="muted" style="font-size:.7rem">X／入機代號</span><br><code title="X＝入機代號">' + esc(it.xCode || code) + "</code>" +
+            '<td><span class="muted" style="font-size:.7rem">X／入機代號</span><br><code title="X＝入機代號">' + esc(it.xCode || it.wfCode) + "</code>" +
               (it.appCode ? '<span class="stock-wf muted"> → ' + esc(it.appCode) + "</span>" : "") +
               "<div><strong>" + esc(it.name) + "</strong></div>" +
+              (it.skipStock
+                ? '<div class="restock-hint muted">分開PACK／營運項：登記時唔會叠加主貨庫存</div>'
+                : "") +
               (it.needsNote
                 ? '<input class="restock-note" type="text" data-code="' + esc(code) +
                   '" placeholder="請註明" value="' + esc(note) + '" />'
