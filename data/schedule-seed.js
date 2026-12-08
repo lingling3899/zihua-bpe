@@ -1,6 +1,6 @@
-// schedule-seed version 20261208b — 跟 2026-12-08 新推廣員更表（Ken/Kato/Sophia/Cathy/Janice 等）
+// schedule-seed version 20261208d — 跟 2026-12-08 新推廣員更表（Ken/Kato/Sophia/Cathy/Janice 等）；12/21 Cathy 改紫花油推廣員早更，收銀改晴（Ching）早更＋Elain 後補
 window.BPE_SCHEDULE_SEED = {
-  "version": "20261208b",
+  "version": "20261208d",
   "fairStart": "2026-12-12",
   "fairEnd": "2027-01-04",
   "roles": [
@@ -778,11 +778,20 @@ window.BPE_SCHEDULE_SEED = {
     {
       "id": "seed-300",
       "date": "2026-12-21",
-      "start": "12:00",
-      "end": "21:00",
-      "role": "Cashier",
+      "start": "10:45",
+      "end": "19:45",
+      "role": "紫花油推廣員",
       "name": "Cathy",
-      "note": "晏更"
+      "note": "早更"
+    },
+    {
+      "id": "seed-330",
+      "date": "2026-12-21",
+      "start": "10:45",
+      "end": "19:45",
+      "role": "Cashier",
+      "name": "晴",
+      "note": "早更"
     },
     {
       "id": "seed-94",
