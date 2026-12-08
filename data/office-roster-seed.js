@@ -1,6 +1,6 @@
-// office-roster-seed version 20261208b-office — 跟用戶 2026-12-08：1/1 Bessy 休、12/27 MeiMei 休／Angel 返
+// office-roster-seed version 20261208c-office — 跟用戶 2026-12-08：12/25 Bessy 返、Andrew 休；12/27 Andrew 返、Bessy 休（1/1 Bessy 休、12/27 MeiMei 休／Angel 返 維持）
 window.BPE_OFFICE_ROSTER_SEED = {
-  "version": "20261208b-office",
+  "version": "20261208c-office",
   "fairStart": "2026-12-12",
   "fairEnd": "2027-01-04",
   "label": "暫定 Office 同事更表（內部參考）",
@@ -234,7 +234,7 @@ window.BPE_OFFICE_ROSTER_SEED = {
       "callEnd": "21:30",
       "onDutyHour": 11,
       "onDuty": [
-        "Andrew",
+        "Bessy",
         "Cherry"
       ],
       "notes": "聖誕假",
@@ -266,7 +266,7 @@ window.BPE_OFFICE_ROSTER_SEED = {
       "callEnd": "21:30",
       "onDutyHour": 11,
       "onDuty": [
-        "Bessy",
+        "Andrew",
         "Angel"
       ],
       "notes": "",
@@ -710,7 +710,7 @@ window.BPE_OFFICE_ROSTER_SEED = {
       "notes": "平安夜；On Duty Hour 3:45"
     },
     {
-      "name": "Andrew",
+      "name": "Bessy",
       "date": "2026-12-25",
       "weekday": "五",
       "dayType": "公眾假期",
@@ -778,7 +778,7 @@ window.BPE_OFFICE_ROSTER_SEED = {
       "notes": "聖誕假／Boxing Day"
     },
     {
-      "name": "Bessy",
+      "name": "Andrew",
       "date": "2026-12-27",
       "weekday": "日",
       "dayType": "週末",
