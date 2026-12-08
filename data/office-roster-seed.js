@@ -1,5 +1,6 @@
+// office-roster-seed version 20261208b-office — 跟用戶 2026-12-08：1/1 Bessy 休、12/27 MeiMei 休／Angel 返
 window.BPE_OFFICE_ROSTER_SEED = {
-  "version": "20261128b-office",
+  "version": "20261208b-office",
   "fairStart": "2026-12-12",
   "fairEnd": "2027-01-04",
   "label": "暫定 Office 同事更表（內部參考）",
@@ -265,8 +266,8 @@ window.BPE_OFFICE_ROSTER_SEED = {
       "callEnd": "21:30",
       "onDutyHour": 11,
       "onDuty": [
-        "MeiMei",
-        "Bessy"
+        "Bessy",
+        "Angel"
       ],
       "notes": "",
       "fairHours": 11
@@ -342,8 +343,7 @@ window.BPE_OFFICE_ROSTER_SEED = {
       "onDutyHour": 11,
       "onDuty": [
         "Andrew",
-        "MeiMei",
-        "Bessy"
+        "MeiMei"
       ],
       "notes": "元旦",
       "fairHours": 11
@@ -778,23 +778,6 @@ window.BPE_OFFICE_ROSTER_SEED = {
       "notes": "聖誕假／Boxing Day"
     },
     {
-      "name": "MeiMei",
-      "date": "2026-12-27",
-      "weekday": "日",
-      "dayType": "週末",
-      "timeStart": "11:00",
-      "timeEnd": "22:00",
-      "callStart": "10:30",
-      "callEnd": "21:30",
-      "start": "10:30",
-      "end": "21:30",
-      "fairHours": 11,
-      "onDutyHour": 11,
-      "buchongHours": 11.0,
-      "daysCredit": 1.0,
-      "notes": ""
-    },
-    {
       "name": "Bessy",
       "date": "2026-12-27",
       "weekday": "日",
@@ -914,23 +897,6 @@ window.BPE_OFFICE_ROSTER_SEED = {
       "notes": "元旦"
     },
     {
-      "name": "Bessy",
-      "date": "2027-01-01",
-      "weekday": "五",
-      "dayType": "公眾假期",
-      "timeStart": "11:00",
-      "timeEnd": "21:00",
-      "callStart": "10:30",
-      "callEnd": "21:30",
-      "start": "10:30",
-      "end": "21:30",
-      "fairHours": 11,
-      "onDutyHour": 11,
-      "buchongHours": 11.0,
-      "daysCredit": 1.0,
-      "notes": "元旦"
-    },
-    {
       "name": "Cherry",
       "date": "2027-01-02",
       "weekday": "六",
@@ -1116,6 +1082,23 @@ window.BPE_OFFICE_ROSTER_SEED = {
       "buchongHours": 1.0,
       "daysCredit": 1.0,
       "notes": "Last Day；Call 10:30–20:30；補鐘 1h"
+    },
+    {
+      "name": "Angel",
+      "date": "2026-12-27",
+      "weekday": "日",
+      "dayType": "週末",
+      "timeStart": "11:00",
+      "timeEnd": "22:00",
+      "callStart": "10:30",
+      "callEnd": "21:30",
+      "start": "10:30",
+      "end": "21:30",
+      "fairHours": 11,
+      "onDutyHour": 11,
+      "buchongHours": 11.0,
+      "daysCredit": 1.0,
+      "notes": ""
     }
   ],
   "setupUncertain": [
@@ -1139,14 +1122,14 @@ window.BPE_OFFICE_ROSTER_SEED = {
   "summary": [
     {
       "name": "MeiMei",
-      "days": 14.0,
+      "days": 13.0,
       "weekdayDays": 11.0,
-      "holidayWeekendDays": 3.0,
-      "totalFairHours": 153.0,
-      "buchongHours": 55.5,
-      "buchongDays": 6.167,
-      "buchongWholeDays": 6,
-      "buchongRemainHours": 1.5
+      "holidayWeekendDays": 2.0,
+      "totalFairHours": 142.0,
+      "buchongHours": 44.5,
+      "buchongDays": 4.944,
+      "buchongWholeDays": 4,
+      "buchongRemainHours": 8.5
     },
     {
       "name": "Andrew",
@@ -1168,7 +1151,7 @@ window.BPE_OFFICE_ROSTER_SEED = {
       "buchongHours": 45.0,
       "buchongDays": 5.0,
       "buchongWholeDays": 5,
-      "buchongRemainHours": 0
+      "buchongRemainHours": 0.0
     },
     {
       "name": "Ben",
@@ -1183,25 +1166,25 @@ window.BPE_OFFICE_ROSTER_SEED = {
     },
     {
       "name": "Bessy",
-      "days": 5.0,
+      "days": 4.0,
       "weekdayDays": 1.0,
-      "holidayWeekendDays": 4.0,
-      "totalFairHours": 54.0,
-      "buchongHours": 45.0,
-      "buchongDays": 5.0,
-      "buchongWholeDays": 5,
-      "buchongRemainHours": 0
+      "holidayWeekendDays": 3.0,
+      "totalFairHours": 43.0,
+      "buchongHours": 34.0,
+      "buchongDays": 3.778,
+      "buchongWholeDays": 3,
+      "buchongRemainHours": 7.0
     },
     {
       "name": "Angel",
-      "days": 2.0,
+      "days": 3.0,
       "weekdayDays": 1.0,
-      "holidayWeekendDays": 1.0,
-      "totalFairHours": 21.0,
-      "buchongHours": 12.0,
-      "buchongDays": 1.333,
-      "buchongWholeDays": 1,
-      "buchongRemainHours": 3.0
+      "holidayWeekendDays": 2.0,
+      "totalFairHours": 32.0,
+      "buchongHours": 23.0,
+      "buchongDays": 2.556,
+      "buchongWholeDays": 2,
+      "buchongRemainHours": 5.0
     },
     {
       "name": "Wing",

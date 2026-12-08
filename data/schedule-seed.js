@@ -1,5 +1,6 @@
+// schedule-seed version 20261208b — 跟 2026-12-08 新推廣員更表（Ken/Kato/Sophia/Cathy/Janice 等）
 window.BPE_SCHEDULE_SEED = {
-  "version": "20261109c",
+  "version": "20261208b",
   "fairStart": "2026-12-12",
   "fairEnd": "2027-01-04",
   "roles": [
@@ -10,6 +11,15 @@ window.BPE_SCHEDULE_SEED = {
   ],
   "shifts": [
     {
+      "id": "seed-9",
+      "date": "2026-12-12",
+      "start": "10:45",
+      "end": "19:45",
+      "role": "Cashier",
+      "name": "晴",
+      "note": "早更"
+    },
+    {
       "id": "seed-1",
       "date": "2026-12-12",
       "start": "10:45",
@@ -19,16 +29,7 @@ window.BPE_SCHEDULE_SEED = {
       "note": "早更"
     },
     {
-      "id": "seed-3",
-      "date": "2026-12-12",
-      "start": "10:45",
-      "end": "19:45",
-      "role": "紫花油推廣員",
-      "name": "Kato",
-      "note": "早更"
-    },
-    {
-      "id": "seed-2",
+      "id": "seed-254",
       "date": "2026-12-12",
       "start": "10:45",
       "end": "19:45",
@@ -37,13 +38,13 @@ window.BPE_SCHEDULE_SEED = {
       "note": "早更"
     },
     {
-      "id": "seed-9",
+      "id": "seed-231",
       "date": "2026-12-12",
-      "start": "10:45",
-      "end": "19:45",
-      "role": "Cashier",
-      "name": "晴",
-      "note": "早更"
+      "start": "11:00",
+      "end": "21:00",
+      "role": "CUPAL 推廣員",
+      "name": "Ken",
+      "note": ""
     },
     {
       "id": "seed-8",
@@ -55,7 +56,16 @@ window.BPE_SCHEDULE_SEED = {
       "note": "WS Promoter"
     },
     {
-      "id": "seed-10",
+      "id": "seed-312",
+      "date": "2026-12-12",
+      "start": "11:00",
+      "end": "20:00",
+      "role": "宅配會員招募助理",
+      "name": "Janice",
+      "note": ""
+    },
+    {
+      "id": "seed-291",
       "date": "2026-12-12",
       "start": "12:00",
       "end": "21:00",
@@ -73,13 +83,13 @@ window.BPE_SCHEDULE_SEED = {
       "note": "晏更"
     },
     {
-      "id": "seed-11",
+      "id": "seed-275",
       "date": "2026-12-12",
       "start": "12:00",
-      "end": "20:00",
-      "role": "宅配會員招募助理",
-      "name": "Janice",
-      "note": ""
+      "end": "21:00",
+      "role": "紫花油推廣員",
+      "name": "Kato",
+      "note": "晏更"
     },
     {
       "id": "seed-4",
@@ -91,13 +101,13 @@ window.BPE_SCHEDULE_SEED = {
       "note": "晏更"
     },
     {
-      "id": "seed-7",
-      "date": "2026-12-12",
-      "start": "13:00",
-      "end": "21:00",
-      "role": "CUPAL 推廣員",
-      "name": "Ken",
-      "note": ""
+      "id": "seed-20",
+      "date": "2026-12-13",
+      "start": "10:45",
+      "end": "19:45",
+      "role": "Cashier",
+      "name": "晴",
+      "note": "早更"
     },
     {
       "id": "seed-12",
@@ -109,16 +119,7 @@ window.BPE_SCHEDULE_SEED = {
       "note": "早更"
     },
     {
-      "id": "seed-14",
-      "date": "2026-12-13",
-      "start": "10:45",
-      "end": "19:45",
-      "role": "紫花油推廣員",
-      "name": "Kato",
-      "note": "早更"
-    },
-    {
-      "id": "seed-13",
+      "id": "seed-255",
       "date": "2026-12-13",
       "start": "10:45",
       "end": "19:45",
@@ -127,13 +128,13 @@ window.BPE_SCHEDULE_SEED = {
       "note": "早更"
     },
     {
-      "id": "seed-20",
+      "id": "seed-232",
       "date": "2026-12-13",
-      "start": "10:45",
-      "end": "19:45",
-      "role": "Cashier",
-      "name": "晴",
-      "note": "早更"
+      "start": "11:00",
+      "end": "21:00",
+      "role": "CUPAL 推廣員",
+      "name": "Ken",
+      "note": ""
     },
     {
       "id": "seed-19",
@@ -145,7 +146,16 @@ window.BPE_SCHEDULE_SEED = {
       "note": "WS Promoter"
     },
     {
-      "id": "seed-21",
+      "id": "seed-313",
+      "date": "2026-12-13",
+      "start": "11:00",
+      "end": "20:00",
+      "role": "宅配會員招募助理",
+      "name": "Janice",
+      "note": ""
+    },
+    {
+      "id": "seed-292",
       "date": "2026-12-13",
       "start": "12:00",
       "end": "21:00",
@@ -163,13 +173,13 @@ window.BPE_SCHEDULE_SEED = {
       "note": "晏更"
     },
     {
-      "id": "seed-22",
+      "id": "seed-276",
       "date": "2026-12-13",
       "start": "12:00",
-      "end": "20:00",
-      "role": "宅配會員招募助理",
-      "name": "Janice",
-      "note": ""
+      "end": "21:00",
+      "role": "紫花油推廣員",
+      "name": "Kato",
+      "note": "晏更"
     },
     {
       "id": "seed-15",
@@ -181,13 +191,13 @@ window.BPE_SCHEDULE_SEED = {
       "note": "晏更"
     },
     {
-      "id": "seed-18",
-      "date": "2026-12-13",
-      "start": "13:00",
-      "end": "21:00",
-      "role": "CUPAL 推廣員",
-      "name": "Ken",
-      "note": ""
+      "id": "seed-293",
+      "date": "2026-12-14",
+      "start": "10:45",
+      "end": "19:45",
+      "role": "Cashier",
+      "name": "Cathy",
+      "note": "早更"
     },
     {
       "id": "seed-23",
@@ -199,16 +209,7 @@ window.BPE_SCHEDULE_SEED = {
       "note": "早更"
     },
     {
-      "id": "seed-30",
-      "date": "2026-12-14",
-      "start": "10:45",
-      "end": "19:45",
-      "role": "Cashier",
-      "name": "Cathy",
-      "note": "早更"
-    },
-    {
-      "id": "seed-24",
+      "id": "seed-256",
       "date": "2026-12-14",
       "start": "10:45",
       "end": "19:45",
@@ -217,13 +218,22 @@ window.BPE_SCHEDULE_SEED = {
       "note": "早更"
     },
     {
-      "id": "seed-27",
+      "id": "seed-233",
       "date": "2026-12-14",
-      "start": "12:00",
+      "start": "11:00",
       "end": "21:00",
-      "role": "紫花油推廣員",
-      "name": "Connie",
-      "note": "晏更"
+      "role": "CUPAL 推廣員",
+      "name": "Ken",
+      "note": ""
+    },
+    {
+      "id": "seed-314",
+      "date": "2026-12-14",
+      "start": "11:00",
+      "end": "20:00",
+      "role": "宅配會員招募助理",
+      "name": "Janice",
+      "note": ""
     },
     {
       "id": "seed-31",
@@ -235,31 +245,22 @@ window.BPE_SCHEDULE_SEED = {
       "note": "後補"
     },
     {
-      "id": "seed-32",
+      "id": "seed-27",
       "date": "2026-12-14",
       "start": "12:00",
-      "end": "20:00",
-      "role": "宅配會員招募助理",
-      "name": "Janice",
-      "note": ""
+      "end": "21:00",
+      "role": "紫花油推廣員",
+      "name": "Connie",
+      "note": "晏更"
     },
     {
-      "id": "seed-25",
+      "id": "seed-277",
       "date": "2026-12-14",
       "start": "12:00",
       "end": "21:00",
       "role": "紫花油推廣員",
       "name": "Kato",
       "note": "晏更"
-    },
-    {
-      "id": "seed-29",
-      "date": "2026-12-14",
-      "start": "12:00",
-      "end": "20:00",
-      "role": "CUPAL 推廣員",
-      "name": "Ken",
-      "note": ""
     },
     {
       "id": "seed-26",
@@ -280,16 +281,7 @@ window.BPE_SCHEDULE_SEED = {
       "note": "早更"
     },
     {
-      "id": "seed-40",
-      "date": "2026-12-15",
-      "start": "10:45",
-      "end": "19:45",
-      "role": "Cashier",
-      "name": "Cathy",
-      "note": "早更"
-    },
-    {
-      "id": "seed-34",
+      "id": "seed-257",
       "date": "2026-12-15",
       "start": "10:45",
       "end": "19:45",
@@ -298,12 +290,21 @@ window.BPE_SCHEDULE_SEED = {
       "note": "早更"
     },
     {
-      "id": "seed-37",
+      "id": "seed-234",
+      "date": "2026-12-15",
+      "start": "11:30",
+      "end": "20:30",
+      "role": "CUPAL 推廣員",
+      "name": "Ken",
+      "note": ""
+    },
+    {
+      "id": "seed-294",
       "date": "2026-12-15",
       "start": "12:00",
       "end": "21:00",
-      "role": "紫花油推廣員",
-      "name": "Connie",
+      "role": "Cashier",
+      "name": "Cathy",
       "note": "晏更"
     },
     {
@@ -316,22 +317,22 @@ window.BPE_SCHEDULE_SEED = {
       "note": "後補"
     },
     {
-      "id": "seed-35",
+      "id": "seed-37",
+      "date": "2026-12-15",
+      "start": "12:00",
+      "end": "21:00",
+      "role": "紫花油推廣員",
+      "name": "Connie",
+      "note": "晏更"
+    },
+    {
+      "id": "seed-278",
       "date": "2026-12-15",
       "start": "12:00",
       "end": "21:00",
       "role": "紫花油推廣員",
       "name": "Kato",
       "note": "晏更"
-    },
-    {
-      "id": "seed-39",
-      "date": "2026-12-15",
-      "start": "12:00",
-      "end": "20:00",
-      "role": "CUPAL 推廣員",
-      "name": "Ken",
-      "note": ""
     },
     {
       "id": "seed-36",
@@ -343,24 +344,6 @@ window.BPE_SCHEDULE_SEED = {
       "note": "晏更"
     },
     {
-      "id": "seed-6",
-      "date": "2026-12-16",
-      "start": "10:45",
-      "end": "19:45",
-      "role": "紫花油推廣員",
-      "name": "Katherine",
-      "note": "後補 · 早更"
-    },
-    {
-      "id": "seed-42",
-      "date": "2026-12-16",
-      "start": "10:45",
-      "end": "19:45",
-      "role": "紫花油推廣員",
-      "name": "Sophia",
-      "note": "早更"
-    },
-    {
       "id": "seed-48",
       "date": "2026-12-16",
       "start": "10:45",
@@ -370,7 +353,34 @@ window.BPE_SCHEDULE_SEED = {
       "note": "早更"
     },
     {
-      "id": "seed-49",
+      "id": "seed-6",
+      "date": "2026-12-16",
+      "start": "10:45",
+      "end": "19:45",
+      "role": "紫花油推廣員",
+      "name": "Katherine",
+      "note": "後補 · 早更"
+    },
+    {
+      "id": "seed-258",
+      "date": "2026-12-16",
+      "start": "10:45",
+      "end": "19:45",
+      "role": "紫花油推廣員",
+      "name": "Sophia",
+      "note": "早更"
+    },
+    {
+      "id": "seed-235",
+      "date": "2026-12-16",
+      "start": "11:00",
+      "end": "21:00",
+      "role": "CUPAL 推廣員",
+      "name": "Ken",
+      "note": ""
+    },
+    {
+      "id": "seed-295",
       "date": "2026-12-16",
       "start": "12:00",
       "end": "21:00",
@@ -388,22 +398,13 @@ window.BPE_SCHEDULE_SEED = {
       "note": "晏更"
     },
     {
-      "id": "seed-43",
+      "id": "seed-279",
       "date": "2026-12-16",
       "start": "12:00",
       "end": "21:00",
       "role": "紫花油推廣員",
       "name": "Kato",
       "note": "晏更"
-    },
-    {
-      "id": "seed-47",
-      "date": "2026-12-16",
-      "start": "12:00",
-      "end": "20:00",
-      "role": "CUPAL 推廣員",
-      "name": "Ken",
-      "note": ""
     },
     {
       "id": "seed-44",
@@ -415,24 +416,6 @@ window.BPE_SCHEDULE_SEED = {
       "note": "晏更"
     },
     {
-      "id": "seed-50",
-      "date": "2026-12-17",
-      "start": "10:45",
-      "end": "19:45",
-      "role": "紫花油推廣員",
-      "name": "Candy",
-      "note": "早更"
-    },
-    {
-      "id": "seed-51",
-      "date": "2026-12-17",
-      "start": "10:45",
-      "end": "19:45",
-      "role": "紫花油推廣員",
-      "name": "Sophia",
-      "note": "早更"
-    },
-    {
       "id": "seed-57",
       "date": "2026-12-17",
       "start": "10:45",
@@ -442,7 +425,43 @@ window.BPE_SCHEDULE_SEED = {
       "note": "早更"
     },
     {
-      "id": "seed-58",
+      "id": "seed-50",
+      "date": "2026-12-17",
+      "start": "10:45",
+      "end": "19:45",
+      "role": "紫花油推廣員",
+      "name": "Candy",
+      "note": "早更"
+    },
+    {
+      "id": "seed-259",
+      "date": "2026-12-17",
+      "start": "10:45",
+      "end": "19:45",
+      "role": "紫花油推廣員",
+      "name": "Sophia",
+      "note": "早更"
+    },
+    {
+      "id": "seed-315",
+      "date": "2026-12-17",
+      "start": "11:00",
+      "end": "20:00",
+      "role": "宅配會員招募助理",
+      "name": "Janice",
+      "note": ""
+    },
+    {
+      "id": "seed-236",
+      "date": "2026-12-17",
+      "start": "11:30",
+      "end": "20:30",
+      "role": "CUPAL 推廣員",
+      "name": "Ken",
+      "note": ""
+    },
+    {
+      "id": "seed-296",
       "date": "2026-12-17",
       "start": "12:00",
       "end": "21:00",
@@ -460,31 +479,13 @@ window.BPE_SCHEDULE_SEED = {
       "note": "晏更"
     },
     {
-      "id": "seed-59",
-      "date": "2026-12-17",
-      "start": "12:00",
-      "end": "20:00",
-      "role": "宅配會員招募助理",
-      "name": "Janice",
-      "note": ""
-    },
-    {
-      "id": "seed-52",
+      "id": "seed-280",
       "date": "2026-12-17",
       "start": "12:00",
       "end": "21:00",
       "role": "紫花油推廣員",
       "name": "Kato",
       "note": "晏更"
-    },
-    {
-      "id": "seed-56",
-      "date": "2026-12-17",
-      "start": "12:00",
-      "end": "20:00",
-      "role": "CUPAL 推廣員",
-      "name": "Ken",
-      "note": ""
     },
     {
       "id": "seed-53",
@@ -494,6 +495,15 @@ window.BPE_SCHEDULE_SEED = {
       "role": "紫花油推廣員",
       "name": "Neko",
       "note": "晏更"
+    },
+    {
+      "id": "seed-66",
+      "date": "2026-12-18",
+      "start": "10:45",
+      "end": "19:45",
+      "role": "Cashier",
+      "name": "晴",
+      "note": "早更"
     },
     {
       "id": "seed-60",
@@ -514,21 +524,12 @@ window.BPE_SCHEDULE_SEED = {
       "note": "後補 · 早更"
     },
     {
-      "id": "seed-61",
+      "id": "seed-281",
       "date": "2026-12-18",
       "start": "10:45",
       "end": "19:45",
       "role": "紫花油推廣員",
-      "name": "Sophia",
-      "note": "早更"
-    },
-    {
-      "id": "seed-66",
-      "date": "2026-12-18",
-      "start": "10:45",
-      "end": "19:45",
-      "role": "Cashier",
-      "name": "晴",
+      "name": "Kato",
       "note": "早更"
     },
     {
@@ -541,22 +542,22 @@ window.BPE_SCHEDULE_SEED = {
       "note": "WS Promoter"
     },
     {
-      "id": "seed-67",
+      "id": "seed-316",
+      "date": "2026-12-18",
+      "start": "11:00",
+      "end": "20:00",
+      "role": "宅配會員招募助理",
+      "name": "Janice",
+      "note": ""
+    },
+    {
+      "id": "seed-297",
       "date": "2026-12-18",
       "start": "12:00",
       "end": "21:00",
       "role": "Cashier",
       "name": "Cathy",
       "note": "晏更"
-    },
-    {
-      "id": "seed-68",
-      "date": "2026-12-18",
-      "start": "12:00",
-      "end": "20:00",
-      "role": "宅配會員招募助理",
-      "name": "Janice",
-      "note": ""
     },
     {
       "id": "seed-62",
@@ -568,9 +569,9 @@ window.BPE_SCHEDULE_SEED = {
       "note": "晏更"
     },
     {
-      "id": "seed-64",
+      "id": "seed-237",
       "date": "2026-12-18",
-      "start": "13:00",
+      "start": "14:00",
       "end": "21:00",
       "role": "CUPAL 推廣員",
       "name": "Ken",
@@ -583,15 +584,6 @@ window.BPE_SCHEDULE_SEED = {
       "end": "19:45",
       "role": "紫花油推廣員",
       "name": "Candy",
-      "note": "早更"
-    },
-    {
-      "id": "seed-75",
-      "date": "2026-12-19",
-      "start": "10:45",
-      "end": "19:45",
-      "role": "Cashier",
-      "name": "Cathy",
       "note": "早更"
     },
     {
@@ -613,12 +605,30 @@ window.BPE_SCHEDULE_SEED = {
       "note": "WS Promoter"
     },
     {
-      "id": "seed-71",
+      "id": "seed-317",
+      "date": "2026-12-19",
+      "start": "11:00",
+      "end": "20:00",
+      "role": "宅配會員招募助理",
+      "name": "Janice",
+      "note": ""
+    },
+    {
+      "id": "seed-238",
       "date": "2026-12-19",
       "start": "12:00",
       "end": "21:00",
-      "role": "紫花油推廣員",
-      "name": "Connie",
+      "role": "CUPAL 推廣員",
+      "name": "Ken",
+      "note": ""
+    },
+    {
+      "id": "seed-298",
+      "date": "2026-12-19",
+      "start": "12:00",
+      "end": "21:00",
+      "role": "Cashier",
+      "name": "Cathy",
       "note": "晏更"
     },
     {
@@ -631,13 +641,13 @@ window.BPE_SCHEDULE_SEED = {
       "note": "後補"
     },
     {
-      "id": "seed-77",
+      "id": "seed-71",
       "date": "2026-12-19",
       "start": "12:00",
-      "end": "20:00",
-      "role": "宅配會員招募助理",
-      "name": "Janice",
-      "note": ""
+      "end": "21:00",
+      "role": "紫花油推廣員",
+      "name": "Connie",
+      "note": "晏更"
     },
     {
       "id": "seed-28",
@@ -649,30 +659,12 @@ window.BPE_SCHEDULE_SEED = {
       "note": "後補 · 晏更"
     },
     {
-      "id": "seed-73",
-      "date": "2026-12-19",
-      "start": "13:00",
-      "end": "21:00",
-      "role": "CUPAL 推廣員",
-      "name": "Ken",
-      "note": ""
-    },
-    {
       "id": "seed-78",
       "date": "2026-12-20",
       "start": "10:45",
       "end": "19:45",
       "role": "紫花油推廣員",
       "name": "Candy",
-      "note": "早更"
-    },
-    {
-      "id": "seed-85",
-      "date": "2026-12-20",
-      "start": "10:45",
-      "end": "19:45",
-      "role": "Cashier",
-      "name": "Cathy",
       "note": "早更"
     },
     {
@@ -685,7 +677,7 @@ window.BPE_SCHEDULE_SEED = {
       "note": "早更"
     },
     {
-      "id": "seed-79",
+      "id": "seed-260",
       "date": "2026-12-20",
       "start": "10:45",
       "end": "19:45",
@@ -703,12 +695,21 @@ window.BPE_SCHEDULE_SEED = {
       "note": "WS Promoter"
     },
     {
-      "id": "seed-81",
+      "id": "seed-318",
+      "date": "2026-12-20",
+      "start": "11:00",
+      "end": "20:00",
+      "role": "宅配會員招募助理",
+      "name": "Janice",
+      "note": ""
+    },
+    {
+      "id": "seed-299",
       "date": "2026-12-20",
       "start": "12:00",
       "end": "21:00",
-      "role": "紫花油推廣員",
-      "name": "Connie",
+      "role": "Cashier",
+      "name": "Cathy",
       "note": "晏更"
     },
     {
@@ -721,6 +722,15 @@ window.BPE_SCHEDULE_SEED = {
       "note": "後補"
     },
     {
+      "id": "seed-81",
+      "date": "2026-12-20",
+      "start": "12:00",
+      "end": "21:00",
+      "role": "紫花油推廣員",
+      "name": "Connie",
+      "note": "晏更"
+    },
+    {
       "id": "seed-38",
       "date": "2026-12-20",
       "start": "12:00",
@@ -730,9 +740,9 @@ window.BPE_SCHEDULE_SEED = {
       "note": "後補 · 晏更"
     },
     {
-      "id": "seed-83",
+      "id": "seed-239",
       "date": "2026-12-20",
-      "start": "13:00",
+      "start": "14:00",
       "end": "21:00",
       "role": "CUPAL 推廣員",
       "name": "Ken",
@@ -748,16 +758,7 @@ window.BPE_SCHEDULE_SEED = {
       "note": "早更"
     },
     {
-      "id": "seed-93",
-      "date": "2026-12-21",
-      "start": "10:45",
-      "end": "19:45",
-      "role": "Cashier",
-      "name": "Cathy",
-      "note": "早更"
-    },
-    {
-      "id": "seed-88",
+      "id": "seed-261",
       "date": "2026-12-21",
       "start": "10:45",
       "end": "19:45",
@@ -766,12 +767,21 @@ window.BPE_SCHEDULE_SEED = {
       "note": "早更"
     },
     {
-      "id": "seed-90",
+      "id": "seed-240",
+      "date": "2026-12-21",
+      "start": "11:30",
+      "end": "20:30",
+      "role": "CUPAL 推廣員",
+      "name": "Ken",
+      "note": ""
+    },
+    {
+      "id": "seed-300",
       "date": "2026-12-21",
       "start": "12:00",
       "end": "21:00",
-      "role": "紫花油推廣員",
-      "name": "Connie",
+      "role": "Cashier",
+      "name": "Cathy",
       "note": "晏更"
     },
     {
@@ -784,13 +794,13 @@ window.BPE_SCHEDULE_SEED = {
       "note": "後補"
     },
     {
-      "id": "seed-95",
+      "id": "seed-90",
       "date": "2026-12-21",
       "start": "12:00",
-      "end": "20:00",
-      "role": "宅配會員招募助理",
-      "name": "Janice",
-      "note": ""
+      "end": "21:00",
+      "role": "紫花油推廣員",
+      "name": "Connie",
+      "note": "晏更"
     },
     {
       "id": "seed-46",
@@ -802,22 +812,13 @@ window.BPE_SCHEDULE_SEED = {
       "note": "後補 · 晏更"
     },
     {
-      "id": "seed-89",
-      "date": "2026-12-21",
-      "start": "12:00",
-      "end": "21:00",
-      "role": "紫花油推廣員",
-      "name": "Kato",
-      "note": "晏更"
-    },
-    {
-      "id": "seed-92",
-      "date": "2026-12-21",
-      "start": "12:00",
-      "end": "20:00",
-      "role": "CUPAL 推廣員",
-      "name": "Ken",
-      "note": ""
+      "id": "seed-103",
+      "date": "2026-12-22",
+      "start": "10:45",
+      "end": "19:45",
+      "role": "Cashier",
+      "name": "晴",
+      "note": "早更"
     },
     {
       "id": "seed-55",
@@ -838,21 +839,12 @@ window.BPE_SCHEDULE_SEED = {
       "note": "早更"
     },
     {
-      "id": "seed-96",
+      "id": "seed-262",
       "date": "2026-12-22",
       "start": "10:45",
       "end": "19:45",
       "role": "紫花油推廣員",
       "name": "Sophia",
-      "note": "早更"
-    },
-    {
-      "id": "seed-103",
-      "date": "2026-12-22",
-      "start": "10:45",
-      "end": "19:45",
-      "role": "Cashier",
-      "name": "晴",
       "note": "早更"
     },
     {
@@ -865,7 +857,16 @@ window.BPE_SCHEDULE_SEED = {
       "note": "WS Promoter"
     },
     {
-      "id": "seed-104",
+      "id": "seed-319",
+      "date": "2026-12-22",
+      "start": "11:00",
+      "end": "20:00",
+      "role": "宅配會員招募助理",
+      "name": "Janice",
+      "note": ""
+    },
+    {
+      "id": "seed-301",
       "date": "2026-12-22",
       "start": "12:00",
       "end": "21:00",
@@ -883,16 +884,7 @@ window.BPE_SCHEDULE_SEED = {
       "note": "晏更"
     },
     {
-      "id": "seed-105",
-      "date": "2026-12-22",
-      "start": "12:00",
-      "end": "20:00",
-      "role": "宅配會員招募助理",
-      "name": "Janice",
-      "note": ""
-    },
-    {
-      "id": "seed-97",
+      "id": "seed-282",
       "date": "2026-12-22",
       "start": "12:00",
       "end": "21:00",
@@ -901,13 +893,22 @@ window.BPE_SCHEDULE_SEED = {
       "note": "晏更"
     },
     {
-      "id": "seed-101",
+      "id": "seed-241",
       "date": "2026-12-22",
-      "start": "14:00",
+      "start": "15:00",
       "end": "21:00",
       "role": "CUPAL 推廣員",
       "name": "Ken",
       "note": ""
+    },
+    {
+      "id": "seed-113",
+      "date": "2026-12-23",
+      "start": "10:45",
+      "end": "19:45",
+      "role": "Cashier",
+      "name": "晴",
+      "note": "早更"
     },
     {
       "id": "seed-106",
@@ -928,7 +929,7 @@ window.BPE_SCHEDULE_SEED = {
       "note": "早更"
     },
     {
-      "id": "seed-107",
+      "id": "seed-263",
       "date": "2026-12-23",
       "start": "10:45",
       "end": "19:45",
@@ -937,16 +938,25 @@ window.BPE_SCHEDULE_SEED = {
       "note": "早更"
     },
     {
-      "id": "seed-113",
+      "id": "seed-242",
       "date": "2026-12-23",
-      "start": "10:45",
-      "end": "19:45",
-      "role": "Cashier",
-      "name": "晴",
-      "note": "早更"
+      "start": "11:00",
+      "end": "21:00",
+      "role": "CUPAL 推廣員",
+      "name": "Ken",
+      "note": ""
     },
     {
-      "id": "seed-114",
+      "id": "seed-320",
+      "date": "2026-12-23",
+      "start": "11:00",
+      "end": "20:00",
+      "role": "宅配會員招募助理",
+      "name": "Janice",
+      "note": ""
+    },
+    {
+      "id": "seed-302",
       "date": "2026-12-23",
       "start": "12:00",
       "end": "21:00",
@@ -964,16 +974,7 @@ window.BPE_SCHEDULE_SEED = {
       "note": "晏更"
     },
     {
-      "id": "seed-115",
-      "date": "2026-12-23",
-      "start": "12:00",
-      "end": "20:00",
-      "role": "宅配會員招募助理",
-      "name": "Janice",
-      "note": ""
-    },
-    {
-      "id": "seed-108",
+      "id": "seed-283",
       "date": "2026-12-23",
       "start": "12:00",
       "end": "21:00",
@@ -982,13 +983,13 @@ window.BPE_SCHEDULE_SEED = {
       "note": "晏更"
     },
     {
-      "id": "seed-112",
-      "date": "2026-12-23",
-      "start": "12:00",
-      "end": "20:00",
-      "role": "CUPAL 推廣員",
-      "name": "Ken",
-      "note": ""
+      "id": "seed-124",
+      "date": "2026-12-24",
+      "start": "10:45",
+      "end": "19:45",
+      "role": "Cashier",
+      "name": "晴",
+      "note": "早更"
     },
     {
       "id": "seed-116",
@@ -1000,21 +1001,12 @@ window.BPE_SCHEDULE_SEED = {
       "note": "早更"
     },
     {
-      "id": "seed-117",
+      "id": "seed-264",
       "date": "2026-12-24",
       "start": "10:45",
       "end": "19:45",
       "role": "紫花油推廣員",
       "name": "Sophia",
-      "note": "早更"
-    },
-    {
-      "id": "seed-124",
-      "date": "2026-12-24",
-      "start": "10:45",
-      "end": "19:45",
-      "role": "Cashier",
-      "name": "晴",
       "note": "早更"
     },
     {
@@ -1027,13 +1019,13 @@ window.BPE_SCHEDULE_SEED = {
       "note": "WS Promoter"
     },
     {
-      "id": "seed-120",
+      "id": "seed-321",
       "date": "2026-12-24",
-      "start": "12:00",
-      "end": "21:00",
-      "role": "紫花油推廣員",
-      "name": "Connie",
-      "note": "晏更"
+      "start": "11:00",
+      "end": "20:00",
+      "role": "宅配會員招募助理",
+      "name": "Janice",
+      "note": ""
     },
     {
       "id": "seed-125",
@@ -1045,31 +1037,22 @@ window.BPE_SCHEDULE_SEED = {
       "note": "後補"
     },
     {
-      "id": "seed-126",
+      "id": "seed-120",
       "date": "2026-12-24",
       "start": "12:00",
-      "end": "20:00",
-      "role": "宅配會員招募助理",
-      "name": "Janice",
-      "note": ""
+      "end": "21:00",
+      "role": "紫花油推廣員",
+      "name": "Connie",
+      "note": "晏更"
     },
     {
-      "id": "seed-118",
+      "id": "seed-284",
       "date": "2026-12-24",
       "start": "12:00",
       "end": "21:00",
       "role": "紫花油推廣員",
       "name": "Kato",
       "note": "晏更"
-    },
-    {
-      "id": "seed-122",
-      "date": "2026-12-24",
-      "start": "12:00",
-      "end": "20:00",
-      "role": "CUPAL 推廣員",
-      "name": "Ken",
-      "note": ""
     },
     {
       "id": "seed-119",
@@ -1081,6 +1064,15 @@ window.BPE_SCHEDULE_SEED = {
       "note": "晏更"
     },
     {
+      "id": "seed-134",
+      "date": "2026-12-25",
+      "start": "10:45",
+      "end": "19:45",
+      "role": "Cashier",
+      "name": "晴",
+      "note": "早更"
+    },
+    {
       "id": "seed-127",
       "date": "2026-12-25",
       "start": "10:45",
@@ -1090,21 +1082,12 @@ window.BPE_SCHEDULE_SEED = {
       "note": "早更"
     },
     {
-      "id": "seed-128",
+      "id": "seed-265",
       "date": "2026-12-25",
       "start": "10:45",
       "end": "19:45",
       "role": "紫花油推廣員",
       "name": "Sophia",
-      "note": "早更"
-    },
-    {
-      "id": "seed-134",
-      "date": "2026-12-25",
-      "start": "10:45",
-      "end": "19:45",
-      "role": "Cashier",
-      "name": "晴",
       "note": "早更"
     },
     {
@@ -1117,6 +1100,24 @@ window.BPE_SCHEDULE_SEED = {
       "note": "WS Promoter"
     },
     {
+      "id": "seed-322",
+      "date": "2026-12-25",
+      "start": "11:00",
+      "end": "20:00",
+      "role": "宅配會員招募助理",
+      "name": "Janice",
+      "note": ""
+    },
+    {
+      "id": "seed-243",
+      "date": "2026-12-25",
+      "start": "12:00",
+      "end": "21:00",
+      "role": "CUPAL 推廣員",
+      "name": "Ken",
+      "note": ""
+    },
+    {
       "id": "seed-135",
       "date": "2026-12-25",
       "start": "12:00",
@@ -1126,16 +1127,7 @@ window.BPE_SCHEDULE_SEED = {
       "note": "後補"
     },
     {
-      "id": "seed-136",
-      "date": "2026-12-25",
-      "start": "12:00",
-      "end": "20:00",
-      "role": "宅配會員招募助理",
-      "name": "Janice",
-      "note": ""
-    },
-    {
-      "id": "seed-129",
+      "id": "seed-285",
       "date": "2026-12-25",
       "start": "12:00",
       "end": "21:00",
@@ -1153,13 +1145,13 @@ window.BPE_SCHEDULE_SEED = {
       "note": "晏更"
     },
     {
-      "id": "seed-132",
-      "date": "2026-12-25",
-      "start": "13:00",
-      "end": "21:00",
-      "role": "CUPAL 推廣員",
-      "name": "Ken",
-      "note": ""
+      "id": "seed-144",
+      "date": "2026-12-26",
+      "start": "10:45",
+      "end": "19:45",
+      "role": "Cashier",
+      "name": "晴",
+      "note": "早更"
     },
     {
       "id": "seed-137",
@@ -1171,7 +1163,7 @@ window.BPE_SCHEDULE_SEED = {
       "note": "早更"
     },
     {
-      "id": "seed-139",
+      "id": "seed-286",
       "date": "2026-12-26",
       "start": "10:45",
       "end": "19:45",
@@ -1180,21 +1172,12 @@ window.BPE_SCHEDULE_SEED = {
       "note": "早更"
     },
     {
-      "id": "seed-138",
+      "id": "seed-266",
       "date": "2026-12-26",
       "start": "10:45",
       "end": "19:45",
       "role": "紫花油推廣員",
       "name": "Sophia",
-      "note": "早更"
-    },
-    {
-      "id": "seed-144",
-      "date": "2026-12-26",
-      "start": "10:45",
-      "end": "19:45",
-      "role": "Cashier",
-      "name": "晴",
       "note": "早更"
     },
     {
@@ -1207,6 +1190,15 @@ window.BPE_SCHEDULE_SEED = {
       "note": "WS Promoter"
     },
     {
+      "id": "seed-303",
+      "date": "2026-12-26",
+      "start": "12:00",
+      "end": "21:00",
+      "role": "Cashier",
+      "name": "Cathy",
+      "note": "晏更"
+    },
+    {
       "id": "seed-145",
       "date": "2026-12-26",
       "start": "12:00",
@@ -1214,15 +1206,6 @@ window.BPE_SCHEDULE_SEED = {
       "role": "Cashier",
       "name": "Elain",
       "note": "後補"
-    },
-    {
-      "id": "seed-146",
-      "date": "2026-12-26",
-      "start": "12:00",
-      "end": "20:00",
-      "role": "宅配會員招募助理",
-      "name": "Janice",
-      "note": ""
     },
     {
       "id": "seed-63",
@@ -1243,13 +1226,22 @@ window.BPE_SCHEDULE_SEED = {
       "note": "晏更"
     },
     {
-      "id": "seed-142",
+      "id": "seed-244",
       "date": "2026-12-26",
-      "start": "13:00",
+      "start": "14:00",
       "end": "21:00",
       "role": "CUPAL 推廣員",
       "name": "Ken",
       "note": ""
+    },
+    {
+      "id": "seed-154",
+      "date": "2026-12-27",
+      "start": "10:45",
+      "end": "19:45",
+      "role": "Cashier",
+      "name": "晴",
+      "note": "早更"
     },
     {
       "id": "seed-147",
@@ -1261,30 +1253,12 @@ window.BPE_SCHEDULE_SEED = {
       "note": "早更"
     },
     {
-      "id": "seed-149",
+      "id": "seed-287",
       "date": "2026-12-27",
       "start": "10:45",
       "end": "19:45",
       "role": "紫花油推廣員",
       "name": "Kato",
-      "note": "早更"
-    },
-    {
-      "id": "seed-148",
-      "date": "2026-12-27",
-      "start": "10:45",
-      "end": "19:45",
-      "role": "紫花油推廣員",
-      "name": "Sophia",
-      "note": "早更"
-    },
-    {
-      "id": "seed-154",
-      "date": "2026-12-27",
-      "start": "10:45",
-      "end": "19:45",
-      "role": "Cashier",
-      "name": "晴",
       "note": "早更"
     },
     {
@@ -1297,7 +1271,16 @@ window.BPE_SCHEDULE_SEED = {
       "note": "WS Promoter"
     },
     {
-      "id": "seed-155",
+      "id": "seed-245",
+      "date": "2026-12-27",
+      "start": "12:00",
+      "end": "21:00",
+      "role": "CUPAL 推廣員",
+      "name": "Ken",
+      "note": ""
+    },
+    {
+      "id": "seed-304",
       "date": "2026-12-27",
       "start": "12:00",
       "end": "21:00",
@@ -1324,15 +1307,6 @@ window.BPE_SCHEDULE_SEED = {
       "note": "後補 · 晏更"
     },
     {
-      "id": "seed-152",
-      "date": "2026-12-27",
-      "start": "13:00",
-      "end": "21:00",
-      "role": "CUPAL 推廣員",
-      "name": "Ken",
-      "note": ""
-    },
-    {
       "id": "seed-156",
       "date": "2026-12-28",
       "start": "10:45",
@@ -1342,16 +1316,7 @@ window.BPE_SCHEDULE_SEED = {
       "note": "早更"
     },
     {
-      "id": "seed-163",
-      "date": "2026-12-28",
-      "start": "10:45",
-      "end": "19:45",
-      "role": "Cashier",
-      "name": "Cathy",
-      "note": "早更"
-    },
-    {
-      "id": "seed-158",
+      "id": "seed-288",
       "date": "2026-12-28",
       "start": "10:45",
       "end": "19:45",
@@ -1360,7 +1325,7 @@ window.BPE_SCHEDULE_SEED = {
       "note": "早更"
     },
     {
-      "id": "seed-157",
+      "id": "seed-267",
       "date": "2026-12-28",
       "start": "10:45",
       "end": "19:45",
@@ -1369,12 +1334,30 @@ window.BPE_SCHEDULE_SEED = {
       "note": "早更"
     },
     {
-      "id": "seed-160",
+      "id": "seed-246",
+      "date": "2026-12-28",
+      "start": "11:00",
+      "end": "21:00",
+      "role": "CUPAL 推廣員",
+      "name": "Ken",
+      "note": ""
+    },
+    {
+      "id": "seed-323",
+      "date": "2026-12-28",
+      "start": "11:00",
+      "end": "20:00",
+      "role": "宅配會員招募助理",
+      "name": "Janice",
+      "note": ""
+    },
+    {
+      "id": "seed-305",
       "date": "2026-12-28",
       "start": "12:00",
       "end": "21:00",
-      "role": "紫花油推廣員",
-      "name": "Connie",
+      "role": "Cashier",
+      "name": "Cathy",
       "note": "晏更"
     },
     {
@@ -1387,22 +1370,13 @@ window.BPE_SCHEDULE_SEED = {
       "note": "後補"
     },
     {
-      "id": "seed-165",
+      "id": "seed-160",
       "date": "2026-12-28",
       "start": "12:00",
-      "end": "20:00",
-      "role": "宅配會員招募助理",
-      "name": "Janice",
-      "note": ""
-    },
-    {
-      "id": "seed-162",
-      "date": "2026-12-28",
-      "start": "12:00",
-      "end": "20:00",
-      "role": "CUPAL 推廣員",
-      "name": "Ken",
-      "note": ""
+      "end": "21:00",
+      "role": "紫花油推廣員",
+      "name": "Connie",
+      "note": "晏更"
     },
     {
       "id": "seed-159",
@@ -1414,24 +1388,6 @@ window.BPE_SCHEDULE_SEED = {
       "note": "晏更"
     },
     {
-      "id": "seed-82",
-      "date": "2026-12-29",
-      "start": "10:45",
-      "end": "19:45",
-      "role": "紫花油推廣員",
-      "name": "Katherine",
-      "note": "後補 · 早更"
-    },
-    {
-      "id": "seed-166",
-      "date": "2026-12-29",
-      "start": "10:45",
-      "end": "19:45",
-      "role": "紫花油推廣員",
-      "name": "Sophia",
-      "note": "早更"
-    },
-    {
       "id": "seed-172",
       "date": "2026-12-29",
       "start": "10:45",
@@ -1441,13 +1397,49 @@ window.BPE_SCHEDULE_SEED = {
       "note": "早更"
     },
     {
-      "id": "seed-173",
+      "id": "seed-82",
       "date": "2026-12-29",
-      "start": "12:00",
+      "start": "10:45",
+      "end": "19:45",
+      "role": "紫花油推廣員",
+      "name": "Katherine",
+      "note": "後補 · 早更"
+    },
+    {
+      "id": "seed-289",
+      "date": "2026-12-29",
+      "start": "10:45",
+      "end": "19:45",
+      "role": "紫花油推廣員",
+      "name": "Kato",
+      "note": "早更"
+    },
+    {
+      "id": "seed-268",
+      "date": "2026-12-29",
+      "start": "10:45",
+      "end": "19:45",
+      "role": "紫花油推廣員",
+      "name": "Sophia",
+      "note": "早更"
+    },
+    {
+      "id": "seed-247",
+      "date": "2026-12-29",
+      "start": "11:00",
       "end": "21:00",
-      "role": "Cashier",
-      "name": "Cathy",
-      "note": "晏更"
+      "role": "CUPAL 推廣員",
+      "name": "Ken",
+      "note": ""
+    },
+    {
+      "id": "seed-324",
+      "date": "2026-12-29",
+      "start": "11:00",
+      "end": "20:00",
+      "role": "宅配會員招募助理",
+      "name": "Janice",
+      "note": ""
     },
     {
       "id": "seed-169",
@@ -1459,33 +1451,6 @@ window.BPE_SCHEDULE_SEED = {
       "note": "晏更"
     },
     {
-      "id": "seed-174",
-      "date": "2026-12-29",
-      "start": "12:00",
-      "end": "20:00",
-      "role": "宅配會員招募助理",
-      "name": "Janice",
-      "note": ""
-    },
-    {
-      "id": "seed-167",
-      "date": "2026-12-29",
-      "start": "12:00",
-      "end": "21:00",
-      "role": "紫花油推廣員",
-      "name": "Kato",
-      "note": "晏更"
-    },
-    {
-      "id": "seed-171",
-      "date": "2026-12-29",
-      "start": "12:00",
-      "end": "20:00",
-      "role": "CUPAL 推廣員",
-      "name": "Ken",
-      "note": ""
-    },
-    {
       "id": "seed-168",
       "date": "2026-12-29",
       "start": "12:00",
@@ -1493,6 +1458,15 @@ window.BPE_SCHEDULE_SEED = {
       "role": "紫花油推廣員",
       "name": "Neko",
       "note": "晏更"
+    },
+    {
+      "id": "seed-181",
+      "date": "2026-12-30",
+      "start": "10:45",
+      "end": "19:45",
+      "role": "Cashier",
+      "name": "晴",
+      "note": "早更"
     },
     {
       "id": "seed-175",
@@ -1513,7 +1487,7 @@ window.BPE_SCHEDULE_SEED = {
       "note": "後補 · 早更"
     },
     {
-      "id": "seed-176",
+      "id": "seed-269",
       "date": "2026-12-30",
       "start": "10:45",
       "end": "19:45",
@@ -1522,16 +1496,25 @@ window.BPE_SCHEDULE_SEED = {
       "note": "早更"
     },
     {
-      "id": "seed-181",
+      "id": "seed-248",
       "date": "2026-12-30",
-      "start": "10:45",
-      "end": "19:45",
-      "role": "Cashier",
-      "name": "晴",
-      "note": "早更"
+      "start": "11:00",
+      "end": "21:00",
+      "role": "CUPAL 推廣員",
+      "name": "Ken",
+      "note": ""
     },
     {
-      "id": "seed-182",
+      "id": "seed-325",
+      "date": "2026-12-30",
+      "start": "11:00",
+      "end": "20:00",
+      "role": "宅配會員招募助理",
+      "name": "Janice",
+      "note": ""
+    },
+    {
+      "id": "seed-306",
       "date": "2026-12-30",
       "start": "12:00",
       "end": "21:00",
@@ -1549,24 +1532,6 @@ window.BPE_SCHEDULE_SEED = {
       "note": "晏更"
     },
     {
-      "id": "seed-183",
-      "date": "2026-12-30",
-      "start": "12:00",
-      "end": "20:00",
-      "role": "宅配會員招募助理",
-      "name": "Janice",
-      "note": ""
-    },
-    {
-      "id": "seed-180",
-      "date": "2026-12-30",
-      "start": "12:00",
-      "end": "20:00",
-      "role": "CUPAL 推廣員",
-      "name": "Ken",
-      "note": ""
-    },
-    {
       "id": "seed-177",
       "date": "2026-12-30",
       "start": "12:00",
@@ -1574,6 +1539,24 @@ window.BPE_SCHEDULE_SEED = {
       "role": "紫花油推廣員",
       "name": "Neko",
       "note": "晏更"
+    },
+    {
+      "id": "seed-307",
+      "date": "2026-12-31",
+      "start": "10:45",
+      "end": "19:45",
+      "role": "Cashier",
+      "name": "Cathy",
+      "note": "早更"
+    },
+    {
+      "id": "seed-191",
+      "date": "2026-12-31",
+      "start": "10:45",
+      "end": "19:45",
+      "role": "Cashier",
+      "name": "晴",
+      "note": "早更"
     },
     {
       "id": "seed-184",
@@ -1594,21 +1577,12 @@ window.BPE_SCHEDULE_SEED = {
       "note": "後補 · 早更"
     },
     {
-      "id": "seed-185",
+      "id": "seed-270",
       "date": "2026-12-31",
       "start": "10:45",
       "end": "19:45",
       "role": "紫花油推廣員",
       "name": "Sophia",
-      "note": "早更"
-    },
-    {
-      "id": "seed-191",
-      "date": "2026-12-31",
-      "start": "10:45",
-      "end": "19:45",
-      "role": "Cashier",
-      "name": "晴",
       "note": "早更"
     },
     {
@@ -1621,13 +1595,13 @@ window.BPE_SCHEDULE_SEED = {
       "note": "WS Promoter"
     },
     {
-      "id": "seed-187",
+      "id": "seed-326",
       "date": "2026-12-31",
-      "start": "12:00",
-      "end": "21:00",
-      "role": "紫花油推廣員",
-      "name": "Connie",
-      "note": "晏更"
+      "start": "11:00",
+      "end": "20:00",
+      "role": "宅配會員招募助理",
+      "name": "Janice",
+      "note": ""
     },
     {
       "id": "seed-192",
@@ -1639,13 +1613,13 @@ window.BPE_SCHEDULE_SEED = {
       "note": "後補"
     },
     {
-      "id": "seed-193",
+      "id": "seed-187",
       "date": "2026-12-31",
       "start": "12:00",
-      "end": "20:00",
-      "role": "宅配會員招募助理",
-      "name": "Janice",
-      "note": ""
+      "end": "21:00",
+      "role": "紫花油推廣員",
+      "name": "Connie",
+      "note": "晏更"
     },
     {
       "id": "seed-186",
@@ -1657,31 +1631,13 @@ window.BPE_SCHEDULE_SEED = {
       "note": "晏更"
     },
     {
-      "id": "seed-189",
+      "id": "seed-249",
       "date": "2026-12-31",
-      "start": "13:00",
+      "start": "14:00",
       "end": "21:00",
       "role": "CUPAL 推廣員",
       "name": "Ken",
       "note": ""
-    },
-    {
-      "id": "seed-111",
-      "date": "2027-01-01",
-      "start": "10:45",
-      "end": "19:45",
-      "role": "紫花油推廣員",
-      "name": "Katherine",
-      "note": "後補 · 早更"
-    },
-    {
-      "id": "seed-194",
-      "date": "2027-01-01",
-      "start": "10:45",
-      "end": "19:45",
-      "role": "紫花油推廣員",
-      "name": "Sophia",
-      "note": "早更"
     },
     {
       "id": "seed-199",
@@ -1693,6 +1649,33 @@ window.BPE_SCHEDULE_SEED = {
       "note": "早更"
     },
     {
+      "id": "seed-111",
+      "date": "2027-01-01",
+      "start": "10:45",
+      "end": "19:45",
+      "role": "紫花油推廣員",
+      "name": "Katherine",
+      "note": "後補 · 早更"
+    },
+    {
+      "id": "seed-271",
+      "date": "2027-01-01",
+      "start": "10:45",
+      "end": "19:45",
+      "role": "紫花油推廣員",
+      "name": "Sophia",
+      "note": "早更"
+    },
+    {
+      "id": "seed-250",
+      "date": "2027-01-01",
+      "start": "11:00",
+      "end": "21:00",
+      "role": "CUPAL 推廣員",
+      "name": "Ken",
+      "note": ""
+    },
+    {
       "id": "seed-198",
       "date": "2027-01-01",
       "start": "11:00",
@@ -1702,7 +1685,7 @@ window.BPE_SCHEDULE_SEED = {
       "note": "WS Promoter"
     },
     {
-      "id": "seed-200",
+      "id": "seed-308",
       "date": "2027-01-01",
       "start": "12:00",
       "end": "21:00",
@@ -1729,6 +1712,15 @@ window.BPE_SCHEDULE_SEED = {
       "note": "晏更"
     },
     {
+      "id": "seed-208",
+      "date": "2027-01-02",
+      "start": "10:45",
+      "end": "19:45",
+      "role": "Cashier",
+      "name": "晴",
+      "note": "早更"
+    },
+    {
       "id": "seed-201",
       "date": "2027-01-02",
       "start": "10:45",
@@ -1747,7 +1739,7 @@ window.BPE_SCHEDULE_SEED = {
       "note": "後補 · 早更"
     },
     {
-      "id": "seed-202",
+      "id": "seed-272",
       "date": "2027-01-02",
       "start": "10:45",
       "end": "19:45",
@@ -1756,13 +1748,13 @@ window.BPE_SCHEDULE_SEED = {
       "note": "早更"
     },
     {
-      "id": "seed-208",
+      "id": "seed-251",
       "date": "2027-01-02",
-      "start": "10:45",
-      "end": "19:45",
-      "role": "Cashier",
-      "name": "晴",
-      "note": "早更"
+      "start": "11:00",
+      "end": "21:00",
+      "role": "CUPAL 推廣員",
+      "name": "Ken",
+      "note": ""
     },
     {
       "id": "seed-207",
@@ -1774,7 +1766,16 @@ window.BPE_SCHEDULE_SEED = {
       "note": "WS Promoter"
     },
     {
-      "id": "seed-209",
+      "id": "seed-327",
+      "date": "2027-01-02",
+      "start": "11:00",
+      "end": "20:00",
+      "role": "宅配會員招募助理",
+      "name": "Janice",
+      "note": ""
+    },
+    {
+      "id": "seed-309",
       "date": "2027-01-02",
       "start": "12:00",
       "end": "21:00",
@@ -1792,15 +1793,6 @@ window.BPE_SCHEDULE_SEED = {
       "note": "晏更"
     },
     {
-      "id": "seed-210",
-      "date": "2027-01-02",
-      "start": "12:00",
-      "end": "20:00",
-      "role": "宅配會員招募助理",
-      "name": "Janice",
-      "note": ""
-    },
-    {
       "id": "seed-203",
       "date": "2027-01-02",
       "start": "12:00",
@@ -1810,13 +1802,22 @@ window.BPE_SCHEDULE_SEED = {
       "note": "晏更"
     },
     {
-      "id": "seed-206",
-      "date": "2027-01-02",
-      "start": "13:00",
-      "end": "21:00",
-      "role": "CUPAL 推廣員",
-      "name": "Ken",
-      "note": ""
+      "id": "seed-310",
+      "date": "2027-01-03",
+      "start": "10:45",
+      "end": "19:45",
+      "role": "Cashier",
+      "name": "Cathy",
+      "note": "早更"
+    },
+    {
+      "id": "seed-217",
+      "date": "2027-01-03",
+      "start": "10:45",
+      "end": "19:45",
+      "role": "Cashier",
+      "name": "晴",
+      "note": "早更"
     },
     {
       "id": "seed-211",
@@ -1837,13 +1838,22 @@ window.BPE_SCHEDULE_SEED = {
       "note": "後補 · 早更"
     },
     {
-      "id": "seed-217",
+      "id": "seed-273",
       "date": "2027-01-03",
       "start": "10:45",
       "end": "19:45",
-      "role": "Cashier",
-      "name": "晴",
+      "role": "紫花油推廣員",
+      "name": "Sophia",
       "note": "早更"
+    },
+    {
+      "id": "seed-252",
+      "date": "2027-01-03",
+      "start": "11:00",
+      "end": "21:00",
+      "role": "CUPAL 推廣員",
+      "name": "Ken",
+      "note": ""
     },
     {
       "id": "seed-216",
@@ -1855,13 +1865,13 @@ window.BPE_SCHEDULE_SEED = {
       "note": "WS Promoter"
     },
     {
-      "id": "seed-218",
+      "id": "seed-328",
       "date": "2027-01-03",
-      "start": "12:00",
-      "end": "21:00",
-      "role": "Cashier",
-      "name": "Cathy",
-      "note": "晏更"
+      "start": "11:00",
+      "end": "20:00",
+      "role": "宅配會員招募助理",
+      "name": "Janice",
+      "note": ""
     },
     {
       "id": "seed-213",
@@ -1873,15 +1883,6 @@ window.BPE_SCHEDULE_SEED = {
       "note": "晏更"
     },
     {
-      "id": "seed-219",
-      "date": "2027-01-03",
-      "start": "12:00",
-      "end": "20:00",
-      "role": "宅配會員招募助理",
-      "name": "Janice",
-      "note": ""
-    },
-    {
       "id": "seed-212",
       "date": "2027-01-03",
       "start": "12:00",
@@ -1891,12 +1892,48 @@ window.BPE_SCHEDULE_SEED = {
       "note": "晏更"
     },
     {
-      "id": "seed-215",
-      "date": "2027-01-03",
-      "start": "13:00",
-      "end": "21:00",
+      "id": "seed-253",
+      "date": "2027-01-04",
+      "start": "11:00",
+      "end": "20:00",
       "role": "CUPAL 推廣員",
       "name": "Ken",
+      "note": ""
+    },
+    {
+      "id": "seed-227",
+      "date": "2027-01-04",
+      "start": "11:00",
+      "end": "20:00",
+      "role": "CUPAL 推廣員",
+      "name": "Ruby",
+      "note": "WS Promoter"
+    },
+    {
+      "id": "seed-311",
+      "date": "2027-01-04",
+      "start": "11:00",
+      "end": "20:00",
+      "role": "Cashier",
+      "name": "Cathy",
+      "note": "全日 FULL · Call Time 10:45"
+    },
+    {
+      "id": "seed-228",
+      "date": "2027-01-04",
+      "start": "11:00",
+      "end": "20:00",
+      "role": "Cashier",
+      "name": "晴",
+      "note": "全日 FULL · Call Time 10:45"
+    },
+    {
+      "id": "seed-329",
+      "date": "2027-01-04",
+      "start": "11:00",
+      "end": "20:00",
+      "role": "宅配會員招募助理",
+      "name": "Janice",
       "note": ""
     },
     {
@@ -1909,15 +1946,6 @@ window.BPE_SCHEDULE_SEED = {
       "note": "全日 FULL · Call Time 10:45"
     },
     {
-      "id": "seed-229",
-      "date": "2027-01-04",
-      "start": "11:00",
-      "end": "20:00",
-      "role": "Cashier",
-      "name": "Cathy",
-      "note": "全日 FULL · Call Time 10:45"
-    },
-    {
       "id": "seed-224",
       "date": "2027-01-04",
       "start": "11:00",
@@ -1927,7 +1955,7 @@ window.BPE_SCHEDULE_SEED = {
       "note": "全日 FULL · Call Time 10:45"
     },
     {
-      "id": "seed-222",
+      "id": "seed-290",
       "date": "2027-01-04",
       "start": "11:00",
       "end": "20:00",
@@ -1945,49 +1973,13 @@ window.BPE_SCHEDULE_SEED = {
       "note": "全日 FULL · Call Time 10:45"
     },
     {
-      "id": "seed-227",
-      "date": "2027-01-04",
-      "start": "11:00",
-      "end": "20:00",
-      "role": "CUPAL 推廣員",
-      "name": "Ruby",
-      "note": "WS Promoter"
-    },
-    {
-      "id": "seed-221",
+      "id": "seed-274",
       "date": "2027-01-04",
       "start": "11:00",
       "end": "20:00",
       "role": "紫花油推廣員",
       "name": "Sophia",
       "note": "全日 FULL · Call Time 10:45"
-    },
-    {
-      "id": "seed-228",
-      "date": "2027-01-04",
-      "start": "11:00",
-      "end": "20:00",
-      "role": "Cashier",
-      "name": "晴",
-      "note": "全日 FULL · Call Time 10:45"
-    },
-    {
-      "id": "seed-230",
-      "date": "2027-01-04",
-      "start": "12:00",
-      "end": "20:00",
-      "role": "宅配會員招募助理",
-      "name": "Janice",
-      "note": ""
-    },
-    {
-      "id": "seed-226",
-      "date": "2027-01-04",
-      "start": "12:00",
-      "end": "20:00",
-      "role": "CUPAL 推廣員",
-      "name": "Ken",
-      "note": ""
     }
   ]
 };

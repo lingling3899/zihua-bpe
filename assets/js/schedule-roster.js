@@ -25,9 +25,13 @@
       roles: ["CUPAL", "CUPAL 推廣員"],
       shifts: [
         { key: "11v", label: "場時更", start: "11:00", end: "20:00" },
+        { key: "11_21", label: "11–21", start: "11:00", end: "21:00" },
+        { key: "1130", label: "11:30更", start: "11:30", end: "20:30" },
         { key: "12", label: "12點更", start: "12:00", end: "20:00" },
+        { key: "12_21", label: "12–21", start: "12:00", end: "21:00" },
         { key: "13", label: "1點更", start: "13:00", end: "21:00" },
-        { key: "14", label: "2點更", start: "14:00", end: "21:00" }
+        { key: "14", label: "2點更", start: "14:00", end: "21:00" },
+        { key: "15", label: "3點更", start: "15:00", end: "21:00" }
       ]
     },
     {
@@ -45,6 +49,7 @@
       title: "宅配會員招募助理",
       roles: ["宅配會員招募助理"],
       shifts: [
+        { key: "11", label: "11點更", start: "11:00", end: "20:00" },
         { key: "12", label: "12點更", start: "12:00", end: "20:00" }
       ]
     }
@@ -206,15 +211,17 @@
 
     var people = peopleOnDate(selectedDate);
     var groupsHtml = ROLE_GROUPS.map(function (g) {
+      var groupPeople = people.filter(function (s) {
+        return matchGroupRole(g, s.role) ||
+          (g.id === "zihua" && (s.role === "Promoter" || s.role === "Senior Promoter"));
+      });
       var blocks = (g.shifts || []).map(function (def) {
-        var members = people.filter(function (s) {
-          var roleOk = matchGroupRole(g, s.role) ||
-            (g.id === "zihua" && (s.role === "Promoter" || s.role === "Senior Promoter"));
-          if (!roleOk) return false;
+        var members = groupPeople.filter(function (s) {
           var c = classifyShift(s, g);
           return c && c.key === def.key;
         });
-        if (!members.length) return "";
+        // 非管理員：淨顯示有人嘅更。管理員：組內當日有人時，空更都顯示「＋ 加入」
+        if (!members.length && !(isAdmin() && groupPeople.length)) return "";
         var pills = members.map(function (m) {
           var letter = (m.name || "?").charAt(0);
           var tag = m.tag ? '<span class="pill-tag">' + esc(m.tag) + "</span>" : "";
@@ -227,6 +234,9 @@
           return '<span class="name-pill"><span class="pill-av">' + esc(letter) + "</span>" +
             esc(m.name) + tag + rm + "</span>";
         }).join("");
+        if (!pills && isAdmin()) {
+          pills = '<span class="muted">未有人返呢更</span>';
+        }
         var add = isAdmin()
           ? '<button type="button" class="btn-ghost btn-add-shift" data-add-role="' + esc(g.roles[0]) +
             '" data-add-start="' + esc(def.start) + '" data-add-end="' + esc(def.end) + '">＋ 加入</button>'
@@ -259,7 +269,10 @@
       pick +
       '<div class="date-chips">' + chips + "</div>" +
       groupsHtml +
-      '<button type="button" class="btn-ghost roster-copy" id="btnCopyRoster">複製當日更表 (WhatsApp)</button>'
+      '<button type="button" class="btn-ghost roster-copy" id="btnCopyRoster">複製當日更表 (WhatsApp)</button>' +
+      (isAdmin()
+        ? '<p class="office-footnote">管理員可喺各更用「＋ 加入」／人名旁「×」加減人；只儲喺呢部機，兩部機唔會同步。</p>'
+        : '')
     );
   }
 
@@ -514,12 +527,21 @@
       if (add && isAdmin()) {
         var name = prompt("加入人名？");
         if (!name) return;
+        var defStart = add.getAttribute("data-add-start") || "11:00";
+        var defEnd = add.getAttribute("data-add-end") || "20:00";
+        var timeRaw = prompt("時間？（如 11:00-21:00；留空用 " + defStart + "-" + defEnd + "）", defStart + "-" + defEnd);
+        var start = defStart;
+        var end = defEnd;
+        if (timeRaw && String(timeRaw).trim()) {
+          var m = String(timeRaw).trim().match(/(\d{1,2}:\d{2})\s*[-–~至到]+\s*(\d{1,2}:\d{2})/);
+          if (m) { start = m[1]; end = m[2]; }
+        }
         var list = getShifts();
         list.push({
           id: uid(),
           date: selectedDate,
-          start: add.getAttribute("data-add-start"),
-          end: add.getAttribute("data-add-end"),
+          start: start,
+          end: end,
           role: add.getAttribute("data-add-role"),
           name: name.trim(),
           note: "職員新增",
