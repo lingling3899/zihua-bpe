@@ -431,6 +431,13 @@ body[data-view="order"] .floating-login .login-dropdown {
 .pc-list { padding: 8px 14px 80px; }
 .pc-sec-title { color: var(--purple); margin: 14px 0 4px; font-size: 1.05rem; }
 .pc-sec-note { margin: 0 0 8px; color: var(--muted); font-size: .82rem; }
+.pc-sec-sheet {
+  display: inline-block; margin: 12px 0 -6px; padding: 2px 10px; border-radius: 999px;
+  background: var(--purple-soft, #efe6f7); color: var(--purple-dark, #4a2a73);
+  font-size: .75rem; font-weight: 700;
+}
+.pc-search-scope, .pc-search-empty { margin: 8px 0 4px; color: var(--muted); font-size: .85rem; }
+.pc-search-empty { padding: 16px 4px; text-align: center; }
 .pc-card {
   display: flex; align-items: center; gap: 10px;
   background: #fff; border: 1px solid var(--border); border-radius: 14px;

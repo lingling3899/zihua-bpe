@@ -255,7 +255,7 @@
     return String(c == null ? "" : c).trim().toUpperCase();
   }
 
-  var PRODUCT_IMG_VER = "20261202a";
+  var PRODUCT_IMG_VER = "20261208a";
 
   function productImageSrc(code) {
     var map = window.BPE_PRODUCT_IMAGES && window.BPE_PRODUCT_IMAGES.map;
@@ -2269,8 +2269,24 @@
     );
   }
 
-  function renderSection(sec, st) {
+  /* 搜尋時判斷 section 有冇命中，避免輸出空標題／空 note */
+  function sectionHasSearchHit(sec) {
+    if (!searchQ) return true;
+    var hit = (sec.bundles || []).some(function (b) {
+      return recordMatches({ label: b.label, id: b.id, code: b.code, xCode: b.xCode, wfCode: b.wfCode, barcode: b.barcode });
+    });
+    if (hit) return true;
+    return (sec.items || []).some(function (it) {
+      if (it.displayOnly) return false;
+      return recordMatches({ name: it.name, code: it.code, xCode: it.xCode, wfCode: it.wfCode, barcode: it.barcode });
+    });
+  }
+
+  /* sheetLabel：有搜尋詞跨分類顯示時，標明 section 所屬分類 */
+  function renderSection(sec, st, sheetLabel) {
+    if (searchQ && !sectionHasSearchHit(sec)) return "";
     var html = '<div class="pc-section">';
+    if (sheetLabel) html += '<p class="pc-sec-sheet">分類：' + esc(sheetLabel) + "</p>";
     html += '<h3 class="pc-sec-title">' + esc(sec.title) + "</h3>";
     if (sec.note) html += '<p class="pc-sec-note">' + esc(sec.note) + "</p>";
     if (sec.id === "z-oil-set") {
@@ -2811,7 +2827,26 @@
     var html = renderHero();
     html += renderSearchChips(st);
     html += '<div class="pc-list" id="pcList">';
-    if (sheet) {
+    if (searchQ) {
+      /* 有搜尋詞：跨所有分類顯示命中（分類 chip 只作視覺 active，唔會過濾結果） */
+      var hitSections = 0;
+      var hitsHtml = "";
+      sheets.forEach(function (sh) {
+        var label = sh.short || sh.title || "";
+        (sh.sections || []).forEach(function (sec) {
+          var part = renderSection(sec, st, label);
+          if (part) {
+            hitsHtml += part;
+            hitSections++;
+          }
+        });
+      });
+      if (hitSections) {
+        html += '<p class="pc-search-scope">🔎 全部分類搜尋「' + esc(searchQ) + "」：見下方各分類命中</p>" + hitsHtml;
+      } else {
+        html += '<p class="pc-search-empty">全部分類都搵唔到符合「' + esc(searchQ) + '」嘅產品</p>';
+      }
+    } else if (sheet) {
       (sheet.sections || []).forEach(function (sec) {
         html += renderSection(sec, st);
       });
